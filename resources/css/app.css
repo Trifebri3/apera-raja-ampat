@@ -1,0 +1,274 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+  --font-sans: 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+
+  --color-ocean: #153D46;
+  --color-ocean-dark: #0F2C33;
+  --color-reef: #527B78;
+  --color-reef-light: #709C99;
+  --color-sand: #D7C7A5;
+  --color-sand-light: #EBE4D5;
+  --color-ivory: #F5F2EA;
+  --color-ink: #252B29;
+  --color-ink-light: #4A5552;
+}
+
+/* Base Body & Typography */
+html {
+  scroll-behavior: smooth;
+  background-color: #FFFFFF;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #252B29;
+  background-color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: 0.03em;
+}
+
+/* APERA & Editorial Buttons */
+.btn-apera-white,
+.btn-editorial-white {
+  background-color: #FFFFFF !important;
+  color: #153D46 !important;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border: 1px solid #FFFFFF !important;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.btn-apera-white:hover,
+.btn-editorial-white:hover {
+  background-color: transparent !important;
+  color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+}
+
+.btn-apera-outline,
+.btn-editorial-outline {
+  background-color: transparent !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(4px);
+}
+
+.btn-apera-outline:hover,
+.btn-editorial-outline:hover {
+  background-color: #FFFFFF !important;
+  color: #153D46 !important;
+  border-color: #FFFFFF !important;
+}
+
+.btn-apera-ocean,
+.btn-editorial-dark {
+  background-color: #153D46 !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border: 1px solid #153D46 !important;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-apera-ocean:hover,
+.btn-editorial-dark:hover {
+  background-color: #527B78 !important;
+  color: #FFFFFF !important;
+  border-color: #527B78 !important;
+}
+
+.btn-apera-reef,
+.btn-editorial-teal {
+  background-color: #527B78 !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border: 1px solid #527B78 !important;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-apera-reef:hover,
+.btn-editorial-teal:hover {
+  background-color: #153D46 !important;
+  border-color: #153D46 !important;
+  color: #FFFFFF !important;
+}
+
+/* Pill Badges (Dayan Homestay Units & Highlights) */
+.btn-pill-sand {
+  background-color: #D7C7A5;
+  color: #252B29;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.3rem;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-pill-sand:hover {
+  background-color: #C5B38E;
+  color: #153D46;
+}
+
+.btn-pill-reef {
+  background-color: #527B78;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.3rem;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-pill-reef:hover {
+  background-color: #153D46;
+}
+
+/* Subtle Organic Contour & Wave Divider */
+.contour-border {
+  border-color: rgba(215, 199, 165, 0.4);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F2EA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D7C7A5;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #527B78;
+}
+
+/* Hero Background Video */
+.video-background-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #153D46;
+}
+
+.video-background {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw;
+  min-height: 100%;
+  min-width: 177.77vh;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.video-background iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.video-overlay-editorial {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(21, 61, 70, 0.5) 0%, rgba(21, 61, 70, 0.65) 50%, rgba(15, 44, 51, 0.88) 100%);
+  z-index: 1;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-certificate,
+  #printable-certificate * {
+    visibility: visible;
+  }
+
+  #printable-certificate {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: white !important;
+    color: black !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
