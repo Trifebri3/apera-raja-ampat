@@ -53,12 +53,15 @@ Route::get('/lang/{locale}', function ($locale) {
 // 9. Photo Gallery Route
 Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
 
-// 10. Admin Panel Routing
+// 10. Admin Panel Routing (Clean dedicated URL per feature)
 Route::get('/admin', [\App\Http\Controllers\AdminController::class, 'index'])->name('admin');
 Route::get('/admin/login', fn () => redirect()->route('admin'));
 Route::get('/admin/dashboard', fn () => redirect()->route('admin'));
 Route::post('/admin/login', [\App\Http\Controllers\AdminController::class, 'login'])->name('admin.login');
 Route::get('/admin/logout', [\App\Http\Controllers\AdminController::class, 'logout'])->name('admin.logout');
+Route::get('/admin/page/{section}', [\App\Http\Controllers\AdminController::class, 'index'])
+    ->where('section', 'analytics|bookings|resorts|divesites|activities|packages|products|conservation|spots|gallery|team|articles|homepage|guide')
+    ->name('admin.section');
 
 Route::post('/admin/settings/update', [\App\Http\Controllers\AdminController::class, 'updateSettings'])->name('admin.settings.update');
 Route::post('/admin/bookings/approve-certificate/{id}', [\App\Http\Controllers\AdminController::class, 'approveCertificate'])->name('admin.bookings.approve-certificate');

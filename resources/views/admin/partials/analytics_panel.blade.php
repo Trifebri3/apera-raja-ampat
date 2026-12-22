@@ -12,10 +12,10 @@
             </p>
         </div>
         <div class="flex items-center gap-2">
-            <button type="button" onclick="switchAdminTab('tab-guide')" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5">
+            <a href="{{ route('admin.section', 'guide') }}" class="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-[#153D46] font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5">
                 <i class="fa-solid fa-book-bookmark"></i> Panduan Lengkap
-            </button>
-            <button type="button" onclick="refreshLiveAnalytics()" id="btn-refresh-analytics" class="px-4 py-2 bg-cyan-400 hover:bg-cyan-500 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow flex items-center gap-2">
+            </a>
+            <button type="button" onclick="refreshLiveAnalytics()" id="btn-refresh-analytics" class="btn-ocean-solid px-4 py-2 bg-[#153D46] hover:bg-[#0F2C33] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-sm flex items-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-arrows-rotate" id="icon-refresh-analytics"></i> Refresh Live Data
             </button>
         </div>
@@ -165,8 +165,8 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow">
             <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
-                <h4 class="text-sm font-bold text-white uppercase tracking-wider">Recent Guest Bookings</h4>
-                <button onclick="switchAdminTab('tab-bookings')" class="text-xs text-cyan-400 hover:underline font-bold">Manage All &rarr;</button>
+                <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Recent Guest Bookings</h4>
+                <a href="{{ route('admin.section', 'bookings') }}" class="text-xs text-[#153D46] hover:underline font-bold">Manage All &rarr;</a>
             </div>
             <table class="w-full text-left text-xs border-collapse">
                 <thead>
@@ -198,33 +198,33 @@
             </table>
         </div>
 
-        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow space-y-4">
-            <h4 class="text-sm font-bold text-white uppercase tracking-wider">Dynamic Database Modules</h4>
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
+            <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Akses Cepat Modul Konten</h4>
             <div class="grid grid-cols-2 gap-3 text-xs">
-                <button onclick="switchAdminTab('tab-resorts')" class="p-3 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-left transition-colors">
-                    <div class="text-slate-400">Resorts &amp; Cottages</div>
-                    <div class="text-lg font-extrabold text-cyan-400">{{ $analytics['inventory']['resorts'] }}</div>
-                </button>
-                <button onclick="switchAdminTab('tab-divesites')" class="p-3 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-left transition-colors">
-                    <div class="text-slate-400">Dive Sites (A–F)</div>
-                    <div class="text-lg font-extrabold text-cyan-400">{{ $analytics['inventory']['dive_sites'] }}</div>
-                </button>
-                <button onclick="switchAdminTab('tab-activities')" class="p-3 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-left transition-colors">
-                    <div class="text-slate-400">Activities &amp; Culture</div>
-                    <div class="text-lg font-extrabold text-cyan-400">{{ $analytics['inventory']['activities'] }}</div>
-                </button>
-                <button onclick="switchAdminTab('tab-products')" class="p-3 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-left transition-colors">
-                    <div class="text-slate-400">Local Market UMKM</div>
-                    <div class="text-lg font-extrabold text-emerald-400">{{ $analytics['inventory']['products'] }}</div>
-                </button>
-                <button onclick="switchAdminTab('tab-conservation')" class="p-3 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-left transition-colors">
-                    <div class="text-slate-400">Conservation Zones</div>
-                    <div class="text-lg font-extrabold text-teal-400">{{ $analytics['inventory']['conservation_areas'] }}</div>
-                </button>
-                <button onclick="switchAdminTab('tab-articles')" class="p-3 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-left transition-colors">
-                    <div class="text-slate-400">Articles &amp; Stories</div>
-                    <div class="text-lg font-extrabold text-violet-400">{{ $analytics['inventory']['articles'] }}</div>
-                </button>
+                <a href="{{ route('admin.section', 'resorts') }}" class="p-3.5 bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-[#153D46] rounded-xl text-left transition-colors block">
+                    <div class="text-slate-500 font-semibold">Resorts &amp; Cottages</div>
+                    <div class="text-xl font-extrabold text-[#153D46] mt-0.5">{{ $analytics['inventory']['resorts'] }}</div>
+                </a>
+                <a href="{{ route('admin.section', 'divesites') }}" class="p-3.5 bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-[#153D46] rounded-xl text-left transition-colors block">
+                    <div class="text-slate-500 font-semibold">Dive Sites (A–F)</div>
+                    <div class="text-xl font-extrabold text-[#153D46] mt-0.5">{{ $analytics['inventory']['dive_sites'] }}</div>
+                </a>
+                <a href="{{ route('admin.section', 'activities') }}" class="p-3.5 bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-[#153D46] rounded-xl text-left transition-colors block">
+                    <div class="text-slate-500 font-semibold">Aktivitas &amp; Budaya</div>
+                    <div class="text-xl font-extrabold text-[#153D46] mt-0.5">{{ $analytics['inventory']['activities'] }}</div>
+                </a>
+                <a href="{{ route('admin.section', 'products') }}" class="p-3.5 bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-500 rounded-xl text-left transition-colors block">
+                    <div class="text-slate-500 font-semibold">Pasar Lokal UMKM</div>
+                    <div class="text-xl font-extrabold text-emerald-600 mt-0.5">{{ $analytics['inventory']['products'] }}</div>
+                </a>
+                <a href="{{ route('admin.section', 'conservation') }}" class="p-3.5 bg-slate-50 hover:bg-teal-50 border border-slate-200 hover:border-teal-500 rounded-xl text-left transition-colors block">
+                    <div class="text-slate-500 font-semibold">Zona Konservasi</div>
+                    <div class="text-xl font-extrabold text-teal-600 mt-0.5">{{ $analytics['inventory']['conservation_areas'] }}</div>
+                </a>
+                <a href="{{ route('admin.section', 'articles') }}" class="p-3.5 bg-slate-50 hover:bg-violet-50 border border-slate-200 hover:border-violet-500 rounded-xl text-left transition-colors block">
+                    <div class="text-slate-500 font-semibold">Artikel &amp; Berita</div>
+                    <div class="text-xl font-extrabold text-violet-600 mt-0.5">{{ $analytics['inventory']['articles'] }}</div>
+                </a>
             </div>
         </div>
     </div>

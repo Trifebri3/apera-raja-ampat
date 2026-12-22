@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="w-full max-w-4xl mx-auto">
-    <div class="grid grid-cols-1 md:grid-cols-12 rounded-3xl overflow-hidden border border-slate-800 bg-slate-900 shadow-2xl shadow-black/60">
+    <div class="grid grid-cols-1 md:grid-cols-12 rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-xl shadow-slate-900/10">
         
         <!-- Left Visual Brand Panel -->
         <div class="hidden md:flex md:col-span-5 relative flex-col justify-between p-8 bg-[#153D46] text-white overflow-hidden">
@@ -49,41 +49,41 @@
             </div>
         </div>
 
-        <!-- Right Sign-In Form Panel -->
-        <div class="md:col-span-7 p-8 sm:p-10 flex flex-col justify-center space-y-6 bg-slate-900">
+        <!-- Right Sign-In Form Panel (Clean Bright White) -->
+        <div class="md:col-span-7 p-8 sm:p-10 flex flex-col justify-center space-y-6 bg-white">
             <!-- Mobile Logo -->
-            <div class="flex md:hidden items-center gap-3 pb-2 border-b border-slate-800">
-                <div class="h-10 w-10 rounded-xl bg-white p-1 flex items-center justify-center">
+            <div class="flex md:hidden items-center gap-3 pb-2 border-b border-slate-100">
+                <div class="h-10 w-10 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center">
                     <img src="{{ asset('images/logo.png') }}" alt="Dayan Dive Logo" class="h-full w-auto object-contain">
                 </div>
                 <div>
-                    <div class="text-xs font-extrabold tracking-widest text-cyan-400 uppercase">DAYAN DIVE &times; APERA</div>
-                    <div class="text-[10px] text-slate-400 uppercase">Administrator Portal</div>
+                    <div class="text-xs font-extrabold tracking-widest text-[#153D46] uppercase">DAYAN DIVE &times; APERA</div>
+                    <div class="text-[10px] text-slate-400 uppercase">Panel Pengelola</div>
                 </div>
             </div>
 
             <div class="space-y-1.5">
-                <span class="text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em]">
-                    Authorized Access Only
+                <span class="text-[11px] font-bold text-[#527B78] uppercase tracking-[0.2em]">
+                    Akses Khusus Pengelola
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#153D46] tracking-tight">
                     Masuk ke Admin Panel
                 </h2>
-                <p class="text-xs text-slate-400 leading-relaxed">
+                <p class="text-xs text-slate-500 leading-relaxed">
                     Masukkan email dan kata sandi administrator untuk mengelola konten website dan melihat laporan analisis.
                 </p>
             </div>
 
             @if($errors->has('login_error'))
-            <div class="bg-rose-500/10 border border-rose-500/30 text-rose-300 px-4 py-3 rounded-xl text-xs flex items-center gap-2.5">
-                <i class="fa-solid fa-circle-exclamation text-rose-400 text-sm shrink-0"></i>
+            <div class="bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-xl text-xs flex items-center gap-2.5">
+                <i class="fa-solid fa-circle-exclamation text-rose-500 text-sm shrink-0"></i>
                 <span>{{ $errors->first('login_error') }}</span>
             </div>
             @endif
 
             @if(session('admin_success'))
-            <div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 px-4 py-3 rounded-xl text-xs flex items-center gap-2.5">
-                <i class="fa-solid fa-circle-check text-emerald-400 text-sm shrink-0"></i>
+            <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-xl text-xs flex items-center gap-2.5">
+                <i class="fa-solid fa-circle-check text-emerald-500 text-sm shrink-0"></i>
                 <span>{{ session('admin_success') }}</span>
             </div>
             @endif
@@ -92,11 +92,11 @@
                 @csrf
 
                 <div class="space-y-1.5">
-                    <label for="admin-email" class="block text-xs font-bold text-slate-300 uppercase tracking-wider">
+                    <label for="admin-email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
                         Email Administrator
                     </label>
                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 pointer-events-none">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
                             <i class="fa-solid fa-envelope text-sm"></i>
                         </span>
                         <input
@@ -108,17 +108,17 @@
                             autofocus
                             placeholder="admin@dayandive.com"
                             style="padding-left: 2.5rem !important;"
-                            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 text-white placeholder-slate-500 rounded-xl text-sm transition-all outline-none"
+                            class="w-full bg-slate-50 border border-slate-300 focus:border-[#153D46] focus:bg-white focus:ring-2 focus:ring-[#153D46]/15 text-slate-900 placeholder-slate-400 rounded-xl text-sm transition-all outline-none"
                         >
                     </div>
                 </div>
 
                 <div class="space-y-1.5">
-                    <label for="admin-password" class="block text-xs font-bold text-slate-300 uppercase tracking-wider">
+                    <label for="admin-password" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
                         Kata Sandi
                     </label>
                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 pointer-events-none">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
                             <i class="fa-solid fa-key text-sm"></i>
                         </span>
                         <input
@@ -128,12 +128,12 @@
                             required
                             placeholder="••••••••"
                             style="padding-left: 2.5rem !important; padding-right: 2.75rem !important;"
-                            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 text-white placeholder-slate-500 rounded-xl text-sm transition-all outline-none"
+                            class="w-full bg-slate-50 border border-slate-300 focus:border-[#153D46] focus:bg-white focus:ring-2 focus:ring-[#153D46]/15 text-slate-900 placeholder-slate-400 rounded-xl text-sm transition-all outline-none"
                         >
                         <button
                             type="button"
                             onclick="toggleAdminPassword()"
-                            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-cyan-400 transition-colors"
+                            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-[#153D46] transition-colors cursor-pointer"
                             title="Tampilkan / Sembunyikan Password"
                         >
                             <i id="toggle-pwd-icon" class="fa-solid fa-eye text-sm"></i>
@@ -143,17 +143,17 @@
 
                 <button
                     type="submit"
-                    class="w-full py-3.5 px-5 bg-cyan-400 hover:bg-cyan-300 active:scale-[0.99] text-slate-950 font-extrabold text-xs uppercase tracking-[0.15em] rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 cursor-pointer"
+                    class="w-full py-3.5 px-5 bg-[#153D46] hover:bg-[#0F2C33] active:scale-[0.99] text-white font-extrabold text-xs uppercase tracking-[0.15em] rounded-xl transition-all flex items-center justify-center gap-2 shadow-md shadow-[#153D46]/25 cursor-pointer"
                 >
                     <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Dashboard Admin
                 </button>
             </form>
 
-            <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                <a href="{{ route('home') }}" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5 font-semibold">
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <a href="{{ route('home') }}" class="hover:text-[#153D46] transition-colors flex items-center gap-1.5 font-semibold">
                     <i class="fa-solid fa-arrow-left text-[11px]"></i> Kembali ke Website Utama
                 </a>
-                <span class="text-[11px] text-slate-500">&copy; {{ date('Y') }} APERA &times; Dayan Dive</span>
+                <span class="text-[11px] text-slate-400">&copy; {{ date('Y') }} APERA &times; Dayan Dive</span>
             </div>
         </div>
 

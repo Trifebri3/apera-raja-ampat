@@ -9,9 +9,9 @@
                 Panduan lengkap step-by-step agar tim pengelola dapat memperbarui seluruh konten, foto, peta, artikel, dan memantau analisis secara mandiri.
             </p>
         </div>
-        <button onclick="switchAdminTab('tab-analytics')" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-400 text-xs font-bold rounded-xl">
+        <a href="{{ route('admin.section', 'analytics') }}" class="px-4 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-[#153D46] text-xs font-bold rounded-xl shadow-xs">
             <i class="fa-solid fa-arrow-left mr-1"></i> Kembali ke Dashboard Analisis
-        </button>
+        </a>
     </div>
 
     <!-- Peta 4 Menu Utama -->

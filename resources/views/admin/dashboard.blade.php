@@ -7,26 +7,7 @@
     $lang = session('locale', 'id');
 @endphp
 
-<div class="space-y-8 text-slate-200">
-    
-    <!-- Top banner -->
-    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
-        <div>
-            <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest">
-                Dayan Dive Homestay Management System
-            </span>
-            <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-1 tracking-tight">
-                Admin Control Panel
-            </h2>
-            <p class="text-xs text-slate-400 mt-1">
-                Authorized as: <span class="font-bold text-cyan-400">{{ session('admin_user') }}</span>
-            </p>
-        </div>
-
-        <a href="{{ route('admin.logout') }}" class="px-3.5 py-1.5 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm bg-slate-900">
-            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
-        </a>
-    </div>
+<div class="space-y-6 text-slate-700">
 
     @if(session('admin_success'))
     <div class="bg-emerald-950/40 border border-emerald-850 text-emerald-400 p-4 rounded-xl text-xs flex items-center gap-2 max-w-xl mx-auto shadow-sm">
@@ -2567,9 +2548,9 @@
     let chartTraffic, chartTopPages, chartZoneHealth, chartDevices, chartRevenueExp;
 
     function renderAnalyticsCharts(data) {
-        if (typeof Chart === 'undefined') return;
-        Chart.defaults.color = '#94a3b8';
-        Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.12)';
+        if (typeof Chart === 'undefined' || !document.getElementById('chart-traffic-trend')) return;
+        Chart.defaults.color = '#475569';
+        Chart.defaults.borderColor = '#E2E8F0';
 
         // 1. Traffic Trend
         if (chartTraffic) chartTraffic.destroy();
@@ -2723,26 +2704,20 @@
         }
     }
 
-    // Central Tab Controller
+    // Central Page View Controller (Driven by dedicated server route /admin/page/{section})
     document.addEventListener("DOMContentLoaded", function() {
-        renderAnalyticsCharts(initialAnalytics);
-
-        const urlParams = new URLSearchParams(window.location.search);
-        let tab = urlParams.get('tab');
-        if (!tab) {
-            tab = 'tab-analytics';
+        const activeTab = "{{ $activeTab ?? 'tab-analytics' }}";
+        switchAdminTab(activeTab, false);
+        if (activeTab === 'tab-analytics') {
+            renderAnalyticsCharts(initialAnalytics);
         }
-        switchAdminTab(tab);
     });
 
-    function switchAdminTab(tabId) {
-        // List of all active tabs
+    function switchAdminTab(tabId, updateUrl = true) {
         const tabList = ['tab-analytics', 'tab-resorts', 'tab-divesites', 'tab-activities', 'tab-team', 'tab-conservation', 'tab-packages', 'tab-articles', 'tab-spots', 'tab-homepage', 'tab-bookings', 'tab-gallery', 'tab-products', 'tab-guide'];
-        
+
         tabList.forEach(tId => {
             const panel = document.getElementById('panel-' + tId);
-            const btn = document.getElementById('btn-' + tId);
-            
             if (panel) {
                 if (tId === tabId) {
                     panel.classList.remove('hidden');
@@ -2750,20 +2725,12 @@
                     panel.classList.add('hidden');
                 }
             }
-            
-            if (btn) {
-                if (tId === tabId) {
-                    btn.className = "w-full text-left px-4 py-3 rounded-xl font-bold transition-all bg-cyan-400 text-slate-950 shadow flex items-center gap-2.5 text-sm";
-                } else {
-                    btn.className = "w-full text-left px-4 py-3 rounded-xl font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800/50 flex items-center gap-2.5 text-sm";
-                }
-            }
         });
 
-        // Update URL query parameters dynamically without reloading the page
-        const url = new URL(window.location);
-        url.searchParams.set('tab', tabId);
-        window.history.pushState({}, '', url);
+        if (updateUrl) {
+            const sec = tabId.replace('tab-', '');
+            window.location.href = `{{ url('/admin/page') }}/${sec}`;
+        }
     }
 </script>
 @endsection

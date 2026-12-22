@@ -21,12 +21,19 @@ use Illuminate\Support\Str;
 class AdminController extends Controller
 {
     /**
-     * Display Login page or Dashboard.
+     * Display Login page or dedicated Admin Section page.
      */
-    public function index()
+    public function index(Request $request, $section = null)
     {
         if (session('admin_logged_in')) {
             $this->checkAuth();
+
+            $allowedSections = ['analytics', 'bookings', 'resorts', 'divesites', 'activities', 'packages', 'products', 'conservation', 'spots', 'gallery', 'team', 'articles', 'homepage', 'guide'];
+            if (!$section && $request->filled('tab')) {
+                $section = str_replace('tab-', '', $request->query('tab'));
+            }
+            $activeSection = in_array($section, $allowedSections) ? $section : 'analytics';
+            $activeTab = 'tab-' . $activeSection;
 
             // Paginated items to save space and avoid N+1 queries
             $team = TeamMember::orderBy('order_weight')->paginate(5, ['*'], 'team_page')->appends(['tab' => 'tab-team'] + request()->except('tab'));
@@ -102,7 +109,7 @@ class AdminController extends Controller
                 'site_tagline' => \App\Models\Setting::get('site_tagline', 'Rooted in the Islands. Connected to the Ocean.'),
             ];
 
-            return view('admin.dashboard', compact('team', 'areas', 'packages', 'articles', 'spots', 'bookings', 'gallery', 'products', 'resorts', 'diveSites', 'activities', 'analytics', 'settings'));
+            return view('admin.dashboard', compact('team', 'areas', 'packages', 'articles', 'spots', 'bookings', 'gallery', 'products', 'resorts', 'diveSites', 'activities', 'analytics', 'settings', 'activeSection', 'activeTab'));
         }
 
         return view('admin.login');
