@@ -64,6 +64,25 @@
             border-radius: 0.75rem !important;
         }
 
+        /* Global Modal Scroll & Anti-Cutoff Fix (Never clips top or bottom on any screen height) */
+        .admin-light-workspace .fixed.inset-0.z-50 {
+            align-items: flex-start !important;
+            overflow-y: auto !important;
+            padding: 1.5rem 1rem !important;
+        }
+        .admin-light-workspace .fixed.inset-0.z-50 > div {
+            margin: auto !important;
+            max-height: calc(100vh - 3rem) !important;
+            overflow-y: auto !important;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+        }
+        .admin-light-workspace .fixed.inset-0.z-50 form > div:last-child button {
+            padding: 0.65rem 1.25rem !important;
+            border-radius: 0.75rem !important;
+            font-size: 0.8125rem !important;
+            font-weight: 700 !important;
+        }
+
         /* Harmonize any legacy dark-slate classes inside admin workspace into crisp White/Light theme */
         .admin-light-workspace .bg-slate-900 {
             background-color: #FFFFFF !important;

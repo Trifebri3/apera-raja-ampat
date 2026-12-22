@@ -195,7 +195,7 @@
 </div>
 
 <!-- MODALS FOR RESORT (ADD / EDIT) -->
-<div id="modal-add-resort" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="modal-add-resort" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-start justify-center p-4 overflow-y-auto">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl p-6 space-y-4 my-8">
         <div class="flex justify-between items-center border-b border-slate-800 pb-3">
             <h3 class="font-bold text-white">Add New Resort / Cottage</h3>
@@ -229,7 +229,7 @@
     </div>
 </div>
 
-<div id="modal-edit-resort" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="modal-edit-resort" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-start justify-center p-4 overflow-y-auto">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl p-6 space-y-4 my-8">
         <div class="flex justify-between items-center border-b border-slate-800 pb-3">
             <h3 class="font-bold text-white">Edit Resort / Cottage</h3>
@@ -264,7 +264,7 @@
 </div>
 
 <!-- MODALS FOR DIVE SITE (ADD / EDIT) -->
-<div id="modal-add-divesite" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="modal-add-divesite" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-start justify-center p-4 overflow-y-auto">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl p-6 space-y-4 my-8">
         <div class="flex justify-between items-center border-b border-slate-800 pb-3">
             <h3 class="font-bold text-white">Add Dive Site</h3>
@@ -302,7 +302,7 @@
     </div>
 </div>
 
-<div id="modal-edit-divesite" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="modal-edit-divesite" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-start justify-center p-4 overflow-y-auto">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl p-6 space-y-4 my-8">
         <div class="flex justify-between items-center border-b border-slate-800 pb-3">
             <h3 class="font-bold text-white">Edit Dive Site</h3>
@@ -341,7 +341,7 @@
 </div>
 
 <!-- MODALS FOR ACTIVITY (ADD / EDIT) -->
-<div id="modal-add-activity" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="modal-add-activity" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-start justify-center p-4 overflow-y-auto">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl p-6 space-y-4 my-8">
         <div class="flex justify-between items-center border-b border-slate-800 pb-3">
             <h3 class="font-bold text-white">Add Island Activity</h3>
@@ -382,7 +382,7 @@
     </div>
 </div>
 
-<div id="modal-edit-activity" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="modal-edit-activity" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-start justify-center p-4 overflow-y-auto">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl p-6 space-y-4 my-8">
         <div class="flex justify-between items-center border-b border-slate-800 pb-3">
             <h3 class="font-bold text-white">Edit Island Activity</h3>
