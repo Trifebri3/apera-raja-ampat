@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('title', $article->title . ' - Dayan Dive')
-@section('meta_description', Str::limit($article->content, 150))
+@section('meta_description', Str::limit(strip_tags($article->content), 150))
 @section('meta_keywords', $article->seo_keywords)
 
 @section('content')
@@ -39,15 +39,30 @@
             <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ $article->image ? (str_starts_with($article->image, 'http') ? $article->image : asset('storage/' . $article->image)) : 'https://images.unsplash.com/photo-' . ($article->category === 'Mangrove' ? '1682687220063-4742bd7fd53c' : ($article->category === 'Konservasi Laut' ? '1546026423-cc4642628d2b' : '1506929562872-bb421503ef21')) . '?auto=format&fit=crop&w=1200&q=80' }}');"></div>
         </div>
 
-        <!-- Content body text -->
-        <div class="text-xs md:text-sm text-slate-600 leading-relaxed space-y-4 pt-2">
-            @php
-                $paragraphs = explode("\n", $article->content);
-            @endphp
-            @foreach($paragraphs as $para)
-                <p>{{ $para }}</p>
-            @endforeach
+        <!-- Rich HTML Content Body (supports headings, lists, quotes, links, and unlimited embedded photos) -->
+        <div class="rich-article-body text-sm md:text-base text-[#252B29]/90 leading-relaxed space-y-4 pt-2">
+            @if(Str::contains($article->content, ['<p>', '<h1', '<h2', '<h3', '<img', '<ul', '<ol', '<blockquote', '<div', '<br']))
+                {!! $article->content !!}
+            @else
+                @foreach(explode("\n", $article->content) as $para)
+                    @if(trim($para) !== '')
+                        <p>{{ $para }}</p>
+                    @endif
+                @endforeach
+            @endif
         </div>
+
+        <style>
+            .rich-article-body h1 { font-size: 1.75rem; font-weight: 700; color: #153D46; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+            .rich-article-body h2 { font-size: 1.4rem; font-weight: 700; color: #153D46; margin-top: 1.25rem; margin-bottom: 0.5rem; }
+            .rich-article-body h3 { font-size: 1.15rem; font-weight: 700; color: #153D46; margin-top: 1rem; margin-bottom: 0.4rem; }
+            .rich-article-body p { margin-bottom: 0.85rem; }
+            .rich-article-body ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.85rem; }
+            .rich-article-body ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 0.85rem; }
+            .rich-article-body blockquote { border-left: 3px solid #527B78; padding-left: 1rem; color: #475569; font-style: italic; margin: 1rem 0; background: #FAF8F5; padding: 0.75rem 1rem; }
+            .rich-article-body img { max-width: 100%; height: auto; border-radius: 0.75rem; margin: 1.25rem auto; display: block; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+            .rich-article-body a { color: #0e7490; text-decoration: underline; }
+        </style>
 
         <!-- Share Article Row -->
         <div class="border-t border-slate-100 pt-6 mt-6 space-y-3">

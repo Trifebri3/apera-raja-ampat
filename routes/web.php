@@ -55,6 +55,8 @@ Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
 
 // 10. Admin Panel Routing
 Route::get('/admin', [\App\Http\Controllers\AdminController::class, 'index'])->name('admin');
+Route::get('/admin/login', fn () => redirect()->route('admin'));
+Route::get('/admin/dashboard', fn () => redirect()->route('admin'));
 Route::post('/admin/login', [\App\Http\Controllers\AdminController::class, 'login'])->name('admin.login');
 Route::get('/admin/logout', [\App\Http\Controllers\AdminController::class, 'logout'])->name('admin.logout');
 
@@ -90,5 +92,38 @@ Route::post('/admin/gallery/delete/{id}', [\App\Http\Controllers\AdminController
 Route::post('/admin/product/add', [\App\Http\Controllers\AdminController::class, 'addProduct'])->name('admin.product.add');
 Route::post('/admin/product/update/{id}', [\App\Http\Controllers\AdminController::class, 'updateProduct'])->name('admin.product.update');
 Route::post('/admin/product/delete/{id}', [\App\Http\Controllers\AdminController::class, 'deleteProduct'])->name('admin.product.delete');
+
+// Live Analytics JSON endpoint
+Route::get('/admin/api/analytics', [\App\Http\Controllers\AdminController::class, 'analyticsJson'])->name('admin.api.analytics');
+
+// Rich Text Editor Multi-Image Upload endpoint
+Route::post('/admin/editor/upload-image', [\App\Http\Controllers\AdminController::class, 'uploadEditorImage'])->name('admin.editor.upload');
+
+// Dynamic Resorts CRUD
+Route::post('/admin/resort/add', [\App\Http\Controllers\AdminController::class, 'addResort'])->name('admin.resort.add');
+Route::post('/admin/resort/update/{id}', [\App\Http\Controllers\AdminController::class, 'updateResort'])->name('admin.resort.update');
+Route::post('/admin/resort/delete/{id}', [\App\Http\Controllers\AdminController::class, 'deleteResort'])->name('admin.resort.delete');
+
+// Dynamic Dive Sites CRUD
+Route::post('/admin/divesite/add', [\App\Http\Controllers\AdminController::class, 'addDiveSite'])->name('admin.divesite.add');
+Route::post('/admin/divesite/update/{id}', [\App\Http\Controllers\AdminController::class, 'updateDiveSite'])->name('admin.divesite.update');
+Route::post('/admin/divesite/delete/{id}', [\App\Http\Controllers\AdminController::class, 'deleteDiveSite'])->name('admin.divesite.delete');
+
+// Dynamic Activities CRUD
+Route::post('/admin/activity/add', [\App\Http\Controllers\AdminController::class, 'addActivity'])->name('admin.activity.add');
+Route::post('/admin/activity/update/{id}', [\App\Http\Controllers\AdminController::class, 'updateActivity'])->name('admin.activity.update');
+Route::post('/admin/activity/delete/{id}', [\App\Http\Controllers\AdminController::class, 'deleteActivity'])->name('admin.activity.delete');
+
+// Friendly Alias & Redirect Routes (prevent 404 / 405 on common URLs)
+Route::get('/login', fn () => redirect()->route('dashboard'))->name('login');
+Route::get('/register', fn () => redirect()->route('dashboard'))->name('register');
+Route::get('/articles', fn () => redirect()->route('education'));
+Route::get('/blog', fn () => redirect()->route('education'));
+Route::get('/stories', fn () => redirect()->route('education'));
+Route::get('/news', fn () => redirect()->route('education'));
+Route::get('/local-market', fn () => redirect()->route('commerce'));
+Route::get('/market', fn () => redirect()->route('commerce'));
+Route::get('/umkm', fn () => redirect()->route('commerce'));
+Route::get('/contact', fn () => redirect('/#contact'));
 
 

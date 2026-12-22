@@ -19,20 +19,33 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Seed standard users
-        User::create([
-            'name' => 'Admin Dayan',
-            'email' => 'admin@dayandive.com',
-            'password' => bcrypt('password123'),
-            'role' => 'admin',
-        ]);
+        // 1. Seed Admin & Traveler Accounts (Idempotent)
+        User::updateOrCreate(
+            ['email' => 'admin@dayandive.com'],
+            [
+                'name' => 'Admin Dayan',
+                'password' => bcrypt('password123'),
+                'role' => 'admin',
+            ]
+        );
 
-        User::create([
-            'name' => 'John Doe',
-            'email' => 'traveler@example.com',
-            'password' => bcrypt('password123'),
-            'role' => 'user',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@apera.id'],
+            [
+                'name' => 'Admin APERA Foundation',
+                'password' => bcrypt('apera2026'),
+                'role' => 'admin',
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'traveler@example.com'],
+            [
+                'name' => 'John Doe',
+                'password' => bcrypt('password123'),
+                'role' => 'user',
+            ]
+        );
 
         // 2. Seed spots for Eco Map
         Spot::create([
@@ -487,5 +500,8 @@ class DatabaseSeeder extends Seeder
         foreach ($galleryItems as $item) {
             GalleryItem::create($item);
         }
+
+        // 9. Seed Dynamic Resorts, Dive Sites, Activities, Rich-Text Articles, Bookings & 14-Day Analytics
+        $this->call(DynamicContentSeeder::class);
     }
 }

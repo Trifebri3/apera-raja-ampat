@@ -122,29 +122,54 @@ class PageController extends Controller
      }
  
     /**
-     * Show the Resorts & Island Accommodations page.
+     * Show the Resorts & Island Accommodations page (100% dynamic from DB).
      */
     public function resorts()
     {
+        $resorts = \App\Models\Resort::orderBy('order_weight')->orderBy('id')->get();
         $spots = \App\Models\Spot::where('category', 'homestay')->orWhere('name', 'like', '%Dayan%')->get();
-        return view('public.resorts', compact('spots'));
+        $settings = [
+            'resorts_title_id' => \App\Models\Setting::get('resorts_title_id', 'PENGINAPAN & PONDOK PULAU'),
+            'resorts_title_en' => \App\Models\Setting::get('resorts_title_en', 'RESORTS & ISLAND COTTAGES'),
+            'resorts_desc_id' => \App\Models\Setting::get('resorts_desc_id', 'Terbangun diiringi suara ombak tenang Selat Dampier. Pondok kayu tradisional atas air dan saung pantai pasir putih yang dibangun secara berkelanjutan dengan tenaga surya dan keramahan keluarga pulau.'),
+            'resorts_desc_en' => \App\Models\Setting::get('resorts_desc_en', 'Wake up to the gentle rhythm of the Dampier Strait. Handcrafted traditional wooden overwater bungalows and beachfront saungs powered by clean solar energy, surrounded by world-record marine biodiversity.'),
+            'resorts_image' => \App\Models\Setting::get('resorts_image', 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1920&q=80') ?: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1920&q=80',
+        ];
+        return view('public.resorts', compact('resorts', 'spots', 'settings'));
     }
 
     /**
-     * Show the Diving Expeditions & Dive Sites page.
+     * Show the Diving Expeditions & Dive Sites page (100% dynamic from DB).
      */
     public function diving()
     {
+        $diveSites = \App\Models\DiveSite::orderBy('order_weight')->orderBy('id')->get();
         $spots = \App\Models\Spot::where('category', 'dive_spot')->get();
-        return view('public.diving', compact('spots'));
+        $settings = [
+            'diving_title_id' => \App\Models\Setting::get('diving_title_id', 'TITIK SELAM & EKSPEDISI MENYELAM'),
+            'diving_title_en' => \App\Models\Setting::get('diving_title_en', 'DIVING EXPEDITIONS & DIVE SITES'),
+            'diving_desc_id' => \App\Models\Setting::get('diving_desc_id', 'Selami episentrum keanekaragaman hayati terumbu karang terkaya di dunia. Dipandu oleh divemaster asli Papua dengan SOP keselamatan internasional.'),
+            'diving_desc_en' => \App\Models\Setting::get('diving_desc_en', 'Immerse yourself in the global epicenter of marine biodiversity. Guided by indigenous Papuan divemasters upheld by international safety SOPs.'),
+            'diving_image' => \App\Models\Setting::get('diving_image', 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1920&q=80') ?: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1920&q=80',
+        ];
+        return view('public.diving', compact('diveSites', 'spots', 'settings'));
     }
 
     /**
-     * Show the Island Activities & Cultural Experiences page.
+     * Show the Island Activities & Cultural Experiences page (100% dynamic from DB).
      */
     public function activities()
     {
+        $activities = \App\Models\Activity::orderBy('order_weight')->orderBy('id')->get();
+        $activitiesByPillar = $activities->groupBy('pillar');
         $experiences = \App\Models\Experience::all();
-        return view('public.activities', compact('experiences'));
+        $settings = [
+            'activities_title_id' => \App\Models\Setting::get('activities_title_id', 'AKTIVITAS, KONSERVASI & BUDAYA'),
+            'activities_title_en' => \App\Models\Setting::get('activities_title_en', 'ACTIVITIES, CONSERVATION & CULTURE'),
+            'activities_desc_id' => \App\Models\Setting::get('activities_desc_id', 'Lebih dari sekadar liburan biasa. Rasakan hubungan mendalam dengan alam dan masyarakat kepulauan melalui aksi restorasi terumbu karang, pengamatan Cendrawasih, dan kearifan tradisi adat pesisir.'),
+            'activities_desc_en' => \App\Models\Setting::get('activities_desc_en', 'Far beyond a conventional holiday. Experience a transformative connection with nature and indigenous islanders through hands-on coral restoration, bird-of-paradise treks, and customary Papuan traditions.'),
+            'activities_image' => \App\Models\Setting::get('activities_image', 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1920&q=80') ?: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1920&q=80',
+        ];
+        return view('public.activities', compact('activities', 'activitiesByPillar', 'experiences', 'settings'));
     }
 }

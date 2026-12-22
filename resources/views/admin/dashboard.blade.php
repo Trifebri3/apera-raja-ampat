@@ -49,8 +49,12 @@
     <!-- Content Panels -->
     <div class="space-y-6">
 
+        @include('admin.partials.analytics_panel')
+        @include('admin.partials.dynamic_crud_panels')
+        @include('admin.partials.guide_center_panel')
+
         <!-- 1. MANAGE OUR TEAM TAB -->
-        <div id="panel-tab-team" class="space-y-6">
+        <div id="panel-tab-team" class="hidden space-y-6">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div>
                     <h3 class="text-lg font-bold text-white flex items-center gap-1.5">
@@ -62,6 +66,17 @@
                     <i class="fa-solid fa-plus"></i> Add Member
                 </button>
             </div>
+
+            @include('admin.partials.feature_guide', [
+                'title' => 'Tim & Pengelola Pulau',
+                'summary' => 'Menampilkan profil pendiri, divemaster lokal Papua, dan koordinator komunitas di bagian "Meet Our Team" pada halaman /about.',
+                'publicUrl' => route('about'),
+                'steps' => [
+                    'Klik <strong>Add Member</strong> untuk menambahkan staf/pengelola baru lengkap dengan foto potret (maks 2MB).',
+                    'Gunakan angka <strong>Order</strong> (1, 2, 3...) untuk mengatur urutan tampilan dari kiri ke kanan.',
+                ],
+                'tips' => 'Gunakan foto wajah dengan pencahayaan terang dan posisi tengah agar terlihat rapi di bingkai foto.'
+            ])
 
             <!-- Table Indexing -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow">
@@ -126,6 +141,18 @@
                     <i class="fa-solid fa-plus"></i> Add Area
                 </button>
             </div>
+
+            @include('admin.partials.feature_guide', [
+                'title' => 'Zona Konservasi & Suaka Laut',
+                'summary' => 'Mengatur wilayah perlindungan terumbu karang dan mangrove beserta status kesehatan, indeks biodiversitas, stok karbon, dan poligon peta di /conservation.',
+                'publicUrl' => route('conservation'),
+                'steps' => [
+                    'Klik <strong>Add Area</strong> lalu klik langsung pada peta interaktif di dalam form untuk menentukan titik koordinat atau menggambar zona poligon.',
+                    'Pilih status kesehatan: <strong>Good (Hijau)</strong>, <strong>Warning (Kuning)</strong>, atau <strong>Critical (Merah)</strong> — data ini juga otomatis masuk ke grafik Dashboard Analisis.',
+                    'Isi <strong>Biodiversity Index (0–10)</strong> dan <strong>Carbon Stock (ton)</strong> untuk menghitung total dampak ekologis website.',
+                ],
+                'tips' => 'Perbarui status kesehatan zona secara berkala setelah tim melakukan monitoring lapangan bulanan.'
+            ])
 
             <!-- Table Indexing -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow">
@@ -196,6 +223,17 @@
                 </button>
             </div>
 
+            @include('admin.partials.feature_guide', [
+                'title' => 'Paket Wisata & Booking Pengalaman',
+                'summary' => 'Mengatur paket wisata/pengalaman yang bisa dipesan langsung oleh tamu melalui formulir booking di halaman /experiences dan Beranda.',
+                'publicUrl' => route('experiences'),
+                'steps' => [
+                    'Klik <strong>Add Package</strong> untuk menambah paket baru (misal: Fun Diving, Mangrove Tour, Paket 3H2M).',
+                    'Isi <strong>CO2 Offset</strong> (dalam kg) sebagai estimasi kontribusi penyerapan karbon yang akan muncul pada sertifikat tamu.',
+                ],
+                'tips' => 'Setiap booking dari paket ini otomatis terhitung di grafik Pendapatan per Paket pada Dashboard Analisis.'
+            ])
+
             <!-- Table Indexing -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow">
                 <table class="w-full text-left text-sm border-collapse">
@@ -249,6 +287,19 @@
                 </button>
             </div>
 
+            @include('admin.partials.feature_guide', [
+                'title' => 'Artikel, Berita & Jurnal Edukasi',
+                'summary' => 'Menulis berita kegiatan konservasi, cerita pulau, dan artikel edukasi lengkap dengan Rich Text Editor & sisipan banyak foto di /education.',
+                'publicUrl' => route('education'),
+                'steps' => [
+                    'Klik <strong>Write Article</strong> untuk membuka editor artikel lebar.',
+                    'Gunakan toolbar editor untuk membuat <strong>Judul (H1–H3), Tebal/Miring, Daftar Poin, Kutipan, dan Tautan</strong>.',
+                    'Untuk menyisipkan <strong>banyak foto di dalam isi artikel</strong>, klik ikon <strong>Gambar</strong> di toolbar editor lalu pilih satu atau beberapa foto sekaligus (maks 5MB/foto).',
+                    'Upload juga <strong>Article Banner Image</strong> (maks 2MB) sebagai gambar sampul utama artikel.',
+                ],
+                'tips' => 'Isi kolom <strong>SEO Keywords</strong> (pisah dengan koma, misal: <code>raja ampat, konservasi karang, diving</code>) agar artikel mudah ditemukan di Google.'
+            ])
+
             <!-- Table Indexing -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow">
                 <table class="w-full text-left text-sm border-collapse">
@@ -300,6 +351,17 @@
                 </button>
             </div>
 
+            @include('admin.partials.feature_guide', [
+                'title' => 'Titik Peta Interaktif (GIS Pulau Dayan)',
+                'summary' => 'Mengelola pin lokasi (Homestay, Dermaga, Mangrove, Titik Selam) pada peta interaktif di halaman /map dan Beranda.',
+                'publicUrl' => route('map'),
+                'steps' => [
+                    'Klik <strong>Add Map Spot</strong>, pilih kategori lokasi, lalu masukkan koordinat <strong>Latitude &amp; Longitude</strong>.',
+                    'Tambahkan deskripsi singkat dan foto agar tampil menarik saat pengunjung mengklik pin di peta.',
+                ],
+                'tips' => 'Gunakan koordinat dari Google Maps (klik kanan pada peta &rarr; salin angka paling atas).'
+            ])
+
             <!-- Table Indexing -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow">
                 <table class="w-full text-left text-sm border-collapse">
@@ -335,14 +397,26 @@
             </div>
         </div>
 
-        <!-- 6. MANAGE HOMEPAGE TAB -->
+        <!-- 6. KONFIGURASI WEB TAB -->
         <div id="panel-tab-homepage" class="hidden space-y-6">
             <div class="border-b border-slate-800 pb-3">
                 <h3 class="text-lg font-bold text-white flex items-center gap-1.5">
-                    <i class="fa-solid fa-window-maximize text-cyan-400"></i> Manage Homepage Content
+                    <i class="fa-solid fa-sliders text-cyan-400"></i> Konfigurasi Web &amp; Pengaturan Halaman
                 </h3>
-                <p class="text-xs text-slate-400">Modify dynamic texts and story banners on the main front page</p>
+                <p class="text-xs text-slate-400">Kelola judul, deskripsi, banner foto seluruh halaman (Beranda, Tentang, Resorts, Diving, Aktivitas, Konservasi, Pasar Lokal, Galeri) serta kontak resmi website</p>
             </div>
+
+            @include('admin.partials.feature_guide', [
+                'title' => 'Konfigurasi Web & Banner Halaman',
+                'summary' => 'Pusat pengaturan teks utama (ID/EN), video latar YouTube, foto banner tiap halaman, dan kontak resmi website.',
+                'publicUrl' => route('home'),
+                'steps' => [
+                    'Ubah teks judul/deskripsi sesuai kebutuhan pada bagian halaman yang diinginkan (1–7).',
+                    'Untuk mengganti foto banner, pilih file foto baru (maks 2MB). Jika tidak ingin mengganti foto lama, biarkan input file kosong.',
+                    'Setelah selesai mengubah, scroll ke bawah lalu klik tombol <strong>Simpan Konfigurasi Web</strong>.',
+                ],
+                'tips' => 'Pada kolom <strong>Hero Background YouTube Video ID</strong>, masukkan hanya kode 11 huruf/angka di belakang <code>v=</code> (contoh: <code>A6rSeLzvClg</code>), bukan seluruh URL.'
+            ])
 
             <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-sm space-y-6 max-w-4xl">
                 <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data" class="space-y-8 text-sm">
@@ -570,9 +644,47 @@
                         </div>
                     </div>
 
+                    <!-- SECTION 6: RESORTS, DIVING & ACTIVITIES BANNERS -->
+                    <div class="space-y-4 border-t border-slate-800 pt-6">
+                        <h4 class="text-sm font-bold text-cyan-400 border-b border-slate-800 pb-2 uppercase tracking-wider">6. Resorts, Diving &amp; Activities Page Settings</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Resorts Title (ID)</label><input type="text" name="resorts_title_id" value="{{ $settings['resorts_title_id'] }}" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm"></div>
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Resorts Title (EN)</label><input type="text" name="resorts_title_en" value="{{ $settings['resorts_title_en'] }}" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm"></div>
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Resorts Description (ID)</label><textarea name="resorts_desc_id" rows="2" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm">{{ $settings['resorts_desc_id'] }}</textarea></div>
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Resorts Description (EN)</label><textarea name="resorts_desc_en" rows="2" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm">{{ $settings['resorts_desc_en'] }}</textarea></div>
+                            <div class="md:col-span-2"><label class="font-bold text-slate-400 block mb-1 text-xs">Resorts Banner Image (Optional, Max 2MB)</label><input type="file" name="resorts_image" accept="image/*" class="text-sm"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-slate-800/60">
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Diving Title (ID)</label><input type="text" name="diving_title_id" value="{{ $settings['diving_title_id'] }}" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm"></div>
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Diving Title (EN)</label><input type="text" name="diving_title_en" value="{{ $settings['diving_title_en'] }}" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm"></div>
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Diving Description (ID)</label><textarea name="diving_desc_id" rows="2" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm">{{ $settings['diving_desc_id'] }}</textarea></div>
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Diving Description (EN)</label><textarea name="diving_desc_en" rows="2" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm">{{ $settings['diving_desc_en'] }}</textarea></div>
+                            <div class="md:col-span-2"><label class="font-bold text-slate-400 block mb-1 text-xs">Diving Banner Image (Optional, Max 2MB)</label><input type="file" name="diving_image" accept="image/*" class="text-sm"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-slate-800/60">
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Activities Title (ID)</label><input type="text" name="activities_title_id" value="{{ $settings['activities_title_id'] }}" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm"></div>
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Activities Title (EN)</label><input type="text" name="activities_title_en" value="{{ $settings['activities_title_en'] }}" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm"></div>
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Activities Description (ID)</label><textarea name="activities_desc_id" rows="2" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm">{{ $settings['activities_desc_id'] }}</textarea></div>
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Activities Description (EN)</label><textarea name="activities_desc_en" rows="2" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm">{{ $settings['activities_desc_en'] }}</textarea></div>
+                            <div class="md:col-span-2"><label class="font-bold text-slate-400 block mb-1 text-xs">Activities Banner Image (Optional, Max 2MB)</label><input type="file" name="activities_image" accept="image/*" class="text-sm"></div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 7: IDENTITAS & KONTAK RESMI WEB -->
+                    <div class="space-y-4 border-t border-slate-800 pt-6">
+                        <h4 class="text-sm font-bold text-cyan-400 border-b border-slate-800 pb-2 uppercase tracking-wider">7. Identitas &amp; Kontak Resmi Website</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">WhatsApp Resmi</label><input type="text" name="site_whatsapp" value="{{ $settings['site_whatsapp'] }}" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm"></div>
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Email Resmi</label><input type="email" name="site_email" value="{{ $settings['site_email'] }}" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm"></div>
+                            <div><label class="font-bold text-slate-400 block mb-1 text-xs">Tagline Brand</label><input type="text" name="site_tagline" value="{{ $settings['site_tagline'] }}" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-sm"></div>
+                        </div>
+                    </div>
+
                     <div class="pt-4 border-t border-slate-800">
                         <button type="submit" class="px-6 py-3.5 bg-cyan-400 hover:bg-cyan-500 text-slate-950 font-bold uppercase tracking-wider rounded-xl text-sm shadow-lg transition-all">
-                            <i class="fa-solid fa-save mr-1"></i> Save Site Settings
+                            <i class="fa-solid fa-save mr-1"></i> Simpan Konfigurasi Web
                         </button>
                     </div>
                 </form>
@@ -587,6 +699,17 @@
                 </h3>
                 <p class="text-xs text-slate-400">Review guest registrations, carbon offset calculations, and issue verification certificates</p>
             </div>
+
+            @include('admin.partials.feature_guide', [
+                'title' => 'Booking Tamu & Persetujuan Sertifikat',
+                'summary' => 'Memantau pendaftaran tamu yang memesan paket wisata serta menerbitkan sertifikat kontribusi konservasi.',
+                'publicUrl' => route('dashboard'),
+                'steps' => [
+                    'Periksa daftar booking yang masuk beserta jumlah peserta dan estimasi kontribusi karbon (CO2 Offset).',
+                    'Klik tombol <strong>Approve Certificate</strong> pada baris booking yang masih <em>Pending</em> untuk menerbitkan kode sertifikat resmi (<code>CERT-DD-...</code>).',
+                ],
+                'tips' => 'Setelah disetujui, tamu dapat langsung mengunduh/mencetak sertifikatnya dari halaman Dashboard Traveler (/dashboard).'
+            ])
 
             <!-- Table Indexing -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow">
@@ -663,6 +786,17 @@
                 </button>
             </div>
 
+            @include('admin.partials.feature_guide', [
+                'title' => 'Galeri Foto Dokumentasi',
+                'summary' => 'Mengunggah foto-foto kegiatan bawah laut, konservasi, dan suasana pulau yang tampil di halaman /gallery dan Beranda.',
+                'publicUrl' => route('gallery'),
+                'steps' => [
+                    'Klik <strong>Add Gallery Photo</strong>, isi judul &amp; keterangan singkat (Bahasa Indonesia &amp; Inggris), lalu unggah foto (maks 2MB).',
+                    'Foto terbaru otomatis muncul paling atas di galeri publik.',
+                ],
+                'tips' => 'Gunakan foto orientasi mendatar (landscape) dengan resolusi tajam agar galeri terlihat profesional.'
+            ])
+
             <!-- Table Indexing -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow">
                 <table class="w-full text-left text-sm border-collapse">
@@ -727,6 +861,17 @@
                     <i class="fa-solid fa-plus"></i> Add Product
                 </button>
             </div>
+
+            @include('admin.partials.feature_guide', [
+                'title' => 'Katalog Pasar Lokal & UMKM Adat',
+                'summary' => 'Mengelola produk kerajinan lokal (Noken, Minyak Kelapa Murni/VCO, Madu Hutan Batanta) beserta stok dan pemesanan WhatsApp di /commerce.',
+                'publicUrl' => route('commerce'),
+                'steps' => [
+                    'Klik <strong>Add Product</strong> untuk menambah produk baru lengkap dengan nama perajin/koperasi (<strong>Merchant Name</strong>), harga, stok, dan foto.',
+                    'Isi <strong>Phone Number</strong> dengan nomor WhatsApp format internasional tanpa tanda plus (contoh: <code>6281240124494</code>) agar tombol pesan langsung berfungsi.',
+                ],
+                'tips' => 'Selalu perbarui jumlah <strong>Stock</strong> jika produk habis agar pembeli mendapat informasi yang akurat.'
+            ])
 
             <!-- Table Indexing -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow">
@@ -1301,11 +1446,11 @@
 
 
 <!-- 4. EDUCATIONAL ARTICLES MODALS -->
-<!-- Add Article Modal -->
+<!-- Add Article Modal (Wide Editorial Rich Text Workspace) -->
 <div id="modal-add-article" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 hidden">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl max-w-xl w-full p-6 space-y-4 text-slate-200 relative max-h-[90vh] overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl max-w-4xl w-full p-6 space-y-4 text-slate-200 relative max-h-[92vh] overflow-y-auto">
         <button onclick="closeModal('modal-add-article')" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-times text-lg"></i></button>
-        <h3 class="text-md font-bold text-white border-b border-slate-800 pb-2"><i class="fa-solid fa-file-invoice text-cyan-400"></i> Write New Article</h3>
+        <h3 class="text-md font-bold text-white border-b border-slate-800 pb-2"><i class="fa-solid fa-file-invoice text-cyan-400"></i> Tulis Artikel / Berita Baru (Rich Text &amp; Multi-Foto)</h3>
         
         <form action="{{ route('admin.article.add') }}" method="POST" enctype="multipart/form-data" class="space-y-3.5 text-xs">
             @csrf
@@ -1316,12 +1461,14 @@
                 </div>
                 <div>
                     <label class="font-bold text-slate-400 block mb-1">Category</label>
-                    <input type="text" name="category" required placeholder="Mangrove" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-lg">
+                    <input type="text" name="category" required placeholder="Mangrove / Konservasi Laut / Berita" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-lg">
                 </div>
             </div>
             <div>
-                <label class="font-bold text-slate-400 block mb-1">Content Body</label>
-                <textarea name="content" rows="6" required placeholder="Write article content here..." class="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-lg"></textarea>
+                <label class="font-bold text-slate-400 block mb-1">
+                    Content Body <span class="text-cyan-400 font-normal">(Klik ikon gambar di toolbar untuk sisipkan banyak foto langsung di dalam artikel)</span>
+                </label>
+                <textarea id="add-art-content" name="content" rows="8" placeholder="Tulis isi artikel lengkap di sini, tambahkan judul, daftar, kutipan, dan banyak foto..." class="rich-editor w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-lg"></textarea>
             </div>
             <div class="grid grid-cols-2 gap-4">
                 <div>
@@ -1349,11 +1496,11 @@
     </div>
 </div>
 
-<!-- Edit Article Modal -->
+<!-- Edit Article Modal (Wide Editorial Rich Text Workspace) -->
 <div id="modal-edit-article" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 hidden">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl max-w-xl w-full p-6 space-y-4 text-slate-200 relative max-h-[90vh] overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl max-w-4xl w-full p-6 space-y-4 text-slate-200 relative max-h-[92vh] overflow-y-auto">
         <button onclick="closeModal('modal-edit-article')" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-times text-lg"></i></button>
-        <h3 class="text-md font-bold text-white border-b border-slate-800 pb-2"><i class="fa-solid fa-file-pen text-cyan-400"></i> Edit Article</h3>
+        <h3 class="text-md font-bold text-white border-b border-slate-800 pb-2"><i class="fa-solid fa-file-pen text-cyan-400"></i> Edit Artikel / Berita (Rich Text &amp; Multi-Foto)</h3>
         
         <form id="form-edit-article" action="" method="POST" enctype="multipart/form-data" class="space-y-3.5 text-xs">
             @csrf
@@ -1368,8 +1515,10 @@
                 </div>
             </div>
             <div>
-                <label class="font-bold text-slate-400 block mb-1">Content Body</label>
-                <textarea name="content" rows="6" required class="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-lg focus:outline-none" id="edit-art-content"></textarea>
+                <label class="font-bold text-slate-400 block mb-1">
+                    Content Body <span class="text-cyan-400 font-normal">(Bisa sisipkan banyak foto langsung lewat ikon gambar di toolbar)</span>
+                </label>
+                <textarea name="content" rows="8" class="rich-editor w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-lg focus:outline-none" id="edit-art-content"></textarea>
             </div>
             <div class="grid grid-cols-2 gap-4">
                 <div>
@@ -1878,7 +2027,7 @@
 
     function editTeamMember(member) {
         const form = document.getElementById('form-edit-team');
-        form.action = `/admin/team/update/${member.id}`;
+        form.action = `{{ url('/admin/team/update') }}/${member.id}`;
         
         document.getElementById('edit-team-name').value = member.name;
         document.getElementById('edit-team-role-id').value = member.role_id;
@@ -2136,7 +2285,7 @@
 
     function editConservationArea(area) {
         const form = document.getElementById('form-edit-area');
-        form.action = `/admin/area/update/${area.id}`;
+        form.action = `{{ url('/admin/area/update') }}/${area.id}`;
         
         document.getElementById('edit-area-health').value = area.health_status;
         document.getElementById('edit-area-biodiversity').value = area.biodiversity_index;
@@ -2183,7 +2332,7 @@
 
     function editPackage(pkg) {
         const form = document.getElementById('form-edit-package');
-        form.action = `/admin/package/update/${pkg.id}`;
+        form.action = `{{ url('/admin/package/update') }}/${pkg.id}`;
         
         document.getElementById('edit-pkg-title').value = pkg.title;
         document.getElementById('edit-pkg-category').value = pkg.category;
@@ -2223,11 +2372,11 @@
 
     function editArticle(art) {
         const form = document.getElementById('form-edit-article');
-        form.action = `/admin/article/update/${art.id}`;
+        form.action = `{{ url('/admin/article/update') }}/${art.id}`;
         
         document.getElementById('edit-art-title').value = art.title;
         document.getElementById('edit-art-category').value = art.category;
-        document.getElementById('edit-art-content').value = art.content;
+        window.setRichEditorContent('edit-art-content', art.content);
         document.getElementById('edit-art-author').value = art.author;
         document.getElementById('edit-art-readtime').value = art.read_time;
         document.getElementById('edit-art-keywords').value = art.seo_keywords || '';
@@ -2263,7 +2412,7 @@
 
     function editSpot(spot) {
         const form = document.getElementById('form-edit-spot');
-        form.action = `/admin/spot/update/${spot.id}`;
+        form.action = `{{ url('/admin/spot/update') }}/${spot.id}`;
         
         document.getElementById('edit-spot-name').value = spot.name;
         document.getElementById('edit-spot-category').value = spot.category;
@@ -2302,7 +2451,7 @@
 
     function editGalleryItem(item) {
         const form = document.getElementById('form-edit-gallery');
-        form.action = `/admin/gallery/update/${item.id}`;
+        form.action = `{{ url('/admin/gallery/update') }}/${item.id}`;
         
         document.getElementById('edit-gallery-title-id').value = item.title_id;
         document.getElementById('edit-gallery-title-en').value = item.title_en;
@@ -2340,7 +2489,7 @@
 
     function editProduct(product) {
         const form = document.getElementById('form-edit-product');
-        form.action = `/admin/product/update/${product.id}`;
+        form.action = `{{ url('/admin/product/update') }}/${product.id}`;
         
         document.getElementById('edit-product-name').value = product.name;
         document.getElementById('edit-product-merchant-name').value = product.merchant_name;
@@ -2359,19 +2508,236 @@
         openModal('modal-edit-product');
     }
 
+    // Edit modal handlers for Resorts, Dive Sites, Activities
+    function editResort(r) {
+        document.getElementById('form-edit-resort').action = `{{ url('/admin/resort/update') }}/${r.id}`;
+        document.getElementById('edit-resort-name-id').value = r.name_id || '';
+        document.getElementById('edit-resort-name-en').value = r.name_en || '';
+        document.getElementById('edit-resort-badge-id').value = r.badge_id || '';
+        document.getElementById('edit-resort-badge-en').value = r.badge_en || '';
+        document.getElementById('edit-resort-price').value = r.price_per_night || 0;
+        document.getElementById('edit-resort-capacity').value = r.capacity || '';
+        document.getElementById('edit-resort-size').value = r.size_sqm || '';
+        document.getElementById('edit-resort-view').value = r.view_type || '';
+        document.getElementById('edit-resort-lat').value = r.latitude || -0.6122;
+        document.getElementById('edit-resort-lng').value = r.longitude || 130.5651;
+        document.getElementById('edit-resort-amenities').value = r.amenities || '';
+        window.setRichEditorContent('edit-resort-desc-id', r.description_id || '');
+        window.setRichEditorContent('edit-resort-desc-en', r.description_en || '');
+        openModal('modal-edit-resort');
+    }
+
+    function editDiveSite(s) {
+        document.getElementById('form-edit-divesite').action = `{{ url('/admin/divesite/update') }}/${s.id}`;
+        document.getElementById('edit-ds-code').value = s.code || '';
+        document.getElementById('edit-ds-name-id').value = s.name_id || '';
+        document.getElementById('edit-ds-name-en').value = s.name_en || '';
+        document.getElementById('edit-ds-depth').value = s.depth_range || '';
+        document.getElementById('edit-ds-current').value = s.current_level || '';
+        document.getElementById('edit-ds-vis').value = s.visibility || '';
+        document.getElementById('edit-ds-diff').value = s.difficulty || '';
+        document.getElementById('edit-ds-lat').value = s.latitude || -0.6135;
+        document.getElementById('edit-ds-lng').value = s.longitude || 130.5682;
+        document.getElementById('edit-ds-hl-id').value = s.highlights_id || '';
+        document.getElementById('edit-ds-hl-en').value = s.highlights_en || '';
+        document.getElementById('edit-ds-sop-id').value = s.sop_notes_id || '';
+        document.getElementById('edit-ds-sop-en').value = s.sop_notes_en || '';
+        window.setRichEditorContent('edit-ds-desc-id', s.description_id || '');
+        window.setRichEditorContent('edit-ds-desc-en', s.description_en || '');
+        openModal('modal-edit-divesite');
+    }
+
+    function editActivity(a) {
+        document.getElementById('form-edit-activity').action = `{{ url('/admin/activity/update') }}/${a.id}`;
+        document.getElementById('edit-act-pillar').value = a.pillar || 'conservation';
+        document.getElementById('edit-act-title-id').value = a.title_id || '';
+        document.getElementById('edit-act-title-en').value = a.title_en || '';
+        document.getElementById('edit-act-duration').value = a.duration || '';
+        document.getElementById('edit-act-time').value = a.best_time || '';
+        document.getElementById('edit-act-price').value = a.price || 0;
+        document.getElementById('edit-act-impact-id').value = a.impact_note_id || '';
+        document.getElementById('edit-act-impact-en').value = a.impact_note_en || '';
+        window.setRichEditorContent('edit-act-desc-id', a.description_id || '');
+        window.setRichEditorContent('edit-act-desc-en', a.description_en || '');
+        openModal('modal-edit-activity');
+    }
+
+    // Live Analytics Charts (Chart.js)
+    const initialAnalytics = @json($analytics);
+    let chartTraffic, chartTopPages, chartZoneHealth, chartDevices, chartRevenueExp;
+
+    function renderAnalyticsCharts(data) {
+        if (typeof Chart === 'undefined') return;
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.12)';
+
+        // 1. Traffic Trend
+        if (chartTraffic) chartTraffic.destroy();
+        chartTraffic = new Chart(document.getElementById('chart-traffic-trend'), {
+            type: 'line',
+            data: {
+                labels: data.traffic.daily_labels,
+                datasets: [
+                    {
+                        label: 'Page Views',
+                        data: data.traffic.daily_views,
+                        borderColor: '#22d3ee',
+                        backgroundColor: 'rgba(34, 211, 238, 0.15)',
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Unique Visitors',
+                        data: data.traffic.daily_uniques,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        // 2. Top Pages
+        if (chartTopPages) chartTopPages.destroy();
+        chartTopPages = new Chart(document.getElementById('chart-top-pages'), {
+            type: 'bar',
+            data: {
+                labels: data.traffic.top_pages.map(p => p.page_name),
+                datasets: [{
+                    label: 'Views',
+                    data: data.traffic.top_pages.map(p => p.views),
+                    backgroundColor: '#22d3ee',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { x: { beginAtZero: true } }
+            }
+        });
+
+        // 3. Conservation Zone Health
+        if (chartZoneHealth) chartZoneHealth.destroy();
+        chartZoneHealth = new Chart(document.getElementById('chart-zone-health'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Good (Healthy)', 'Warning (Attention)', 'Critical'],
+                datasets: [{
+                    data: [
+                        data.conservation.zone_health.good,
+                        data.conservation.zone_health.warning,
+                        data.conservation.zone_health.critical
+                    ],
+                    backgroundColor: ['#10b981', '#f59e0b', '#f43f5e'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // 4. Devices
+        if (chartDevices) chartDevices.destroy();
+        chartDevices = new Chart(document.getElementById('chart-devices'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Desktop', 'Mobile', 'Tablet'],
+                datasets: [{
+                    data: [
+                        data.traffic.devices.desktop,
+                        data.traffic.devices.mobile,
+                        data.traffic.devices.tablet
+                    ],
+                    backgroundColor: ['#38bdf8', '#a78bfa', '#34d399'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // 5. Revenue by Package
+        if (chartRevenueExp) chartRevenueExp.destroy();
+        chartRevenueExp = new Chart(document.getElementById('chart-revenue-exp'), {
+            type: 'bar',
+            data: {
+                labels: data.bookings.revenue_by_experience.map(r => r.title.length > 18 ? r.title.substring(0, 18) + '…' : r.title),
+                datasets: [{
+                    label: 'Revenue (IDR)',
+                    data: data.bookings.revenue_by_experience.map(r => Number(r.revenue)),
+                    backgroundColor: '#10b981',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    }
+
+    async function refreshLiveAnalytics() {
+        const icon = document.getElementById('icon-refresh-analytics');
+        if (icon) icon.classList.add('fa-spin');
+        try {
+            const res = await fetch("{{ route('admin.api.analytics') }}");
+            const data = await res.json();
+            document.getElementById('analytics-updated-at').innerText = 'Updated: ' + data.generated_at;
+            document.getElementById('kpi-views-14d').innerText = Number(data.traffic.total_views_14d).toLocaleString('en-US');
+            document.getElementById('kpi-uniques-14d').innerText = Number(data.traffic.unique_visitors_14d).toLocaleString('en-US');
+            document.getElementById('kpi-views-today').innerText = Number(data.traffic.today_views).toLocaleString('en-US');
+            document.getElementById('kpi-revenue').innerText = 'Rp ' + Number(data.bookings.revenue).toLocaleString('id-ID');
+            document.getElementById('kpi-bookings-total').innerText = data.bookings.total;
+            document.getElementById('kpi-pending-certs').innerText = data.bookings.pending_certificates;
+            document.getElementById('kpi-bio').innerText = data.conservation.avg_biodiversity + '/10';
+            document.getElementById('kpi-offset').innerText = Number(data.conservation.booking_offset).toFixed(1) + ' kg';
+            document.getElementById('locale-id-badge').innerText = 'ID: ' + data.traffic.locales.id;
+            document.getElementById('locale-en-badge').innerText = 'EN: ' + data.traffic.locales.en;
+            renderAnalyticsCharts(data);
+        } catch (err) {
+            console.error('Failed to refresh live analytics:', err);
+        } finally {
+            if (icon) icon.classList.remove('fa-spin');
+        }
+    }
+
     // Central Tab Controller
     document.addEventListener("DOMContentLoaded", function() {
+        renderAnalyticsCharts(initialAnalytics);
+
         const urlParams = new URLSearchParams(window.location.search);
         let tab = urlParams.get('tab');
         if (!tab) {
-            tab = 'tab-team';
+            tab = 'tab-analytics';
         }
         switchAdminTab(tab);
     });
 
     function switchAdminTab(tabId) {
         // List of all active tabs
-        const tabList = ['tab-team', 'tab-conservation', 'tab-packages', 'tab-articles', 'tab-spots', 'tab-homepage', 'tab-bookings', 'tab-gallery', 'tab-products'];
+        const tabList = ['tab-analytics', 'tab-resorts', 'tab-divesites', 'tab-activities', 'tab-team', 'tab-conservation', 'tab-packages', 'tab-articles', 'tab-spots', 'tab-homepage', 'tab-bookings', 'tab-gallery', 'tab-products', 'tab-guide'];
         
         tabList.forEach(tId => {
             const panel = document.getElementById('panel-' + tId);
