@@ -272,3 +272,20 @@ h4,
     display: none !important;
   }
 }
+
+
+/* Legacy Compatibility Utilities (Traveler Dashboard & Certificate) */
+.btn-cyan-solid {
+  background-color: #153D46 !important;
+  color: #FFFFFF !important;
+  transition: all 0.2s ease;
+}
+.btn-cyan-solid:hover {
+  background-color: #0F2C33 !important;
+}
+.text-deep-sea {
+  color: #153D46;
+}
+.text-cyan-bright {
+  color: #527B78;
+}
