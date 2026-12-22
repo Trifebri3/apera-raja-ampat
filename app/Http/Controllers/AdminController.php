@@ -145,27 +145,30 @@ class AdminController extends Controller
     }
 
     /**
-     * Helper to handle file uploads, validate size (max 2MB), and scale using GD.
+     * Helper to handle file uploads, scale proportionally, and compress to lightweight WebP (fallback JPEG).
      */
-    private function handleImageUpload(Request $request, $fieldName, $folderName)
+    private function handleImageUpload(Request $request, $fieldName, $folderName, $maxWidth = 1200, $maxHeight = 1200, $quality = 78)
     {
         if ($request->hasFile($fieldName)) {
             $request->validate([
-                $fieldName => 'image|max:2048', // Max 2MB
+                $fieldName => 'image|max:10240', // Accept up to 10MB raw phone/camera photo, auto-compressed to ~60-150KB WebP
             ]);
 
             $file = $request->file($fieldName);
-            $filename = uniqid($folderName . '_') . '.jpg';
+            $useWebp = function_exists('imagewebp');
+            $ext = $useWebp ? 'webp' : 'jpg';
+            $filename = uniqid($folderName . '_') . '.' . $ext;
             $destinationFolder = storage_path('app/public/' . $folderName);
             $destinationPath = $destinationFolder . '/' . $filename;
 
-            $scaled = $this->scaleAndSaveImage($file, $destinationPath, 1200, 1200, 80);
+            $scaled = $this->scaleAndSaveImage($file, $destinationPath, $maxWidth, $maxHeight, $quality);
 
             if ($scaled) {
                 return $folderName . '/' . $filename;
             } else {
-                $file->storeAs('public/' . $folderName, $filename);
-                return $folderName . '/' . $filename;
+                $fallbackName = uniqid($folderName . '_') . '.' . ($file->getClientOriginalExtension() ?: 'jpg');
+                $file->storeAs('public/' . $folderName, $fallbackName);
+                return $folderName . '/' . $fallbackName;
             }
         }
         return null;
@@ -184,7 +187,7 @@ class AdminController extends Controller
             'role_en' => 'required|string|max:100',
             'bio_id' => 'nullable|string',
             'bio_en' => 'nullable|string',
-            'image' => 'required|image|max:2048', // required as per instruction: no more URL inputs
+            'image' => 'required|image|max:10240', // required as per instruction: no more URL inputs
             'order_weight' => 'required|integer',
         ]);
 
@@ -207,7 +210,7 @@ class AdminController extends Controller
             'role_en' => 'required|string|max:100',
             'bio_id' => 'nullable|string',
             'bio_en' => 'nullable|string',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
             'order_weight' => 'required|integer',
         ]);
 
@@ -257,7 +260,7 @@ class AdminController extends Controller
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
             'polygon_coords' => 'nullable|string', // JSON coordinate array e.g., [[lat, lon], ...]
-            'image' => 'required|image|max:2048',
+            'image' => 'required|image|max:10240',
         ]);
 
         $data = $request->except('image');
@@ -286,7 +289,7 @@ class AdminController extends Controller
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
             'polygon_coords' => 'nullable|string',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $area = ConservationArea::findOrFail($id);
@@ -329,7 +332,7 @@ class AdminController extends Controller
             'price' => 'required|numeric',
             'duration' => 'required|string',
             'carbon_offset_estimate' => 'required|numeric',
-            'image' => 'required|image|max:2048', // required as per instruction: no more URL inputs
+            'image' => 'required|image|max:10240', // required as per instruction: no more URL inputs
         ]);
 
         $data = $request->except('image');
@@ -352,7 +355,7 @@ class AdminController extends Controller
             'price' => 'required|numeric',
             'duration' => 'required|string',
             'carbon_offset_estimate' => 'required|numeric',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $pkg = Experience::findOrFail($id);
@@ -392,7 +395,7 @@ class AdminController extends Controller
             'title' => 'required|string',
             'category' => 'required|string',
             'content' => 'required|string',
-            'image' => 'required|image|max:2048', // required as per instruction: no more URL inputs
+            'image' => 'required|image|max:10240', // required as per instruction: no more URL inputs
             'author' => 'required|string',
             'read_time' => 'required|string',
             'seo_keywords' => 'nullable|string',
@@ -422,7 +425,7 @@ class AdminController extends Controller
             'title' => 'required|string',
             'category' => 'required|string',
             'content' => 'required|string',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
             'author' => 'required|string',
             'read_time' => 'required|string',
             'seo_keywords' => 'nullable|string',
@@ -476,7 +479,7 @@ class AdminController extends Controller
             'description' => 'nullable|string',
             'health_status' => 'nullable|string|max:50',
             'biodiversity_info' => 'nullable|string|max:150',
-            'image' => 'required|image|max:2048', // required as per instruction: no more URL inputs
+            'image' => 'required|image|max:10240', // required as per instruction: no more URL inputs
         ]);
 
         $data = $request->except('image');
@@ -500,7 +503,7 @@ class AdminController extends Controller
             'description' => 'nullable|string',
             'health_status' => 'nullable|string|max:50',
             'biodiversity_info' => 'nullable|string|max:150',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $spot = Spot::findOrFail($id);
@@ -570,49 +573,49 @@ class AdminController extends Controller
             'story_title_en' => 'required|string',
             'story_desc_id' => 'required|string',
             'story_desc_en' => 'required|string',
-            'story_image' => 'nullable|image|max:2048', // max 2MB
+            'story_image' => 'nullable|image|max:10240', // max 2MB
 
             'about_title_id' => 'required|string',
             'about_title_en' => 'required|string',
             'about_desc_id' => 'required|string',
             'about_desc_en' => 'required|string',
-            'about_image' => 'nullable|image|max:2048', // max 2MB
+            'about_image' => 'nullable|image|max:10240', // max 2MB
 
             'conservation_title_id' => 'required|string',
             'conservation_title_en' => 'required|string',
             'conservation_desc_id' => 'required|string',
             'conservation_desc_en' => 'required|string',
-            'conservation_image' => 'nullable|image|max:2048', // max 2MB
+            'conservation_image' => 'nullable|image|max:10240', // max 2MB
 
             'commerce_title_id' => 'required|string',
             'commerce_title_en' => 'required|string',
             'commerce_desc_id' => 'required|string',
             'commerce_desc_en' => 'required|string',
-            'commerce_image' => 'nullable|image|max:2048', // max 2MB
+            'commerce_image' => 'nullable|image|max:10240', // max 2MB
 
             'gallery_title_id' => 'required|string',
             'gallery_title_en' => 'required|string',
             'gallery_desc_id' => 'required|string',
             'gallery_desc_en' => 'required|string',
-            'gallery_image' => 'nullable|image|max:2048', // max 2MB
+            'gallery_image' => 'nullable|image|max:10240', // max 2MB
 
             'resorts_title_id' => 'nullable|string',
             'resorts_title_en' => 'nullable|string',
             'resorts_desc_id' => 'nullable|string',
             'resorts_desc_en' => 'nullable|string',
-            'resorts_image' => 'nullable|image|max:2048',
+            'resorts_image' => 'nullable|image|max:10240',
 
             'diving_title_id' => 'nullable|string',
             'diving_title_en' => 'nullable|string',
             'diving_desc_id' => 'nullable|string',
             'diving_desc_en' => 'nullable|string',
-            'diving_image' => 'nullable|image|max:2048',
+            'diving_image' => 'nullable|image|max:10240',
 
             'activities_title_id' => 'nullable|string',
             'activities_title_en' => 'nullable|string',
             'activities_desc_id' => 'nullable|string',
             'activities_desc_en' => 'nullable|string',
-            'activities_image' => 'nullable|image|max:2048',
+            'activities_image' => 'nullable|image|max:10240',
 
             'site_whatsapp' => 'nullable|string|max:50',
             'site_email' => 'nullable|email|max:120',
@@ -660,21 +663,22 @@ class AdminController extends Controller
             }
         }
 
-        // Upload and scale image helpers
+        // Upload, scale & compress all page banner images to lightweight WebP
         $images = ['story_image', 'about_image', 'conservation_image', 'commerce_image', 'gallery_image', 'resorts_image', 'diving_image', 'activities_image'];
         foreach ($images as $imgKey) {
             if ($request->hasFile($imgKey)) {
                 $file = $request->file($imgKey);
-                $filename = $imgKey . '_' . time() . '.jpg';
+                $ext = function_exists('imagewebp') ? 'webp' : 'jpg';
+                $filename = $imgKey . '_' . time() . '.' . $ext;
                 $destinationFolder = storage_path('app/public/settings');
                 $destinationPath = $destinationFolder . '/' . $filename;
 
                 $oldImage = \App\Models\Setting::get($imgKey, '');
-                if ($oldImage && file_exists(storage_path('app/public/' . $oldImage))) {
+                if ($oldImage && !str_starts_with($oldImage, 'http') && file_exists(storage_path('app/public/' . $oldImage))) {
                     @unlink(storage_path('app/public/' . $oldImage));
                 }
 
-                $scaled = $this->scaleAndSaveImage($file, $destinationPath, 1200, 1200, 80);
+                $scaled = $this->scaleAndSaveImage($file, $destinationPath, 1600, 900, 78);
 
                 if ($scaled) {
                     \App\Models\Setting::set($imgKey, 'settings/' . $filename);
@@ -691,44 +695,69 @@ class AdminController extends Controller
     /**
      * Scale and save image using GD.
      */
-    private function scaleAndSaveImage($uploadedFile, $destinationPath, $maxWidth = 1200, $maxHeight = 1200, $quality = 80)
+    private function scaleAndSaveImage($uploadedFile, $destinationPath, $maxWidth = 1200, $maxHeight = 1200, $quality = 78)
     {
-        list($width, $height, $type) = getimagesize($uploadedFile->getRealPath());
-
-        $ratio = $width / $height;
-        if ($width > $maxWidth || $height > $maxHeight) {
-            if ($ratio > 1) {
-                $newWidth = $maxWidth;
-                $newHeight = $maxWidth / $ratio;
-            } else {
-                $newHeight = $maxHeight;
-                $newWidth = $maxHeight * $ratio;
-            }
-        } else {
-            $newWidth = $width;
-            $newHeight = $height;
+        $realPath = $uploadedFile->getRealPath();
+        $info = @getimagesize($realPath);
+        if (!$info) {
+            return false;
         }
-
-        $dst = imagecreatetruecolor($newWidth, $newHeight);
+        list($width, $height, $type) = $info;
 
         switch ($type) {
             case IMAGETYPE_JPEG:
-                $src = imagecreatefromjpeg($uploadedFile->getRealPath());
+                $src = @imagecreatefromjpeg($realPath);
+                // Fix EXIF orientation for mobile camera photos
+                if ($src && function_exists('exif_read_data')) {
+                    $exif = @exif_read_data($realPath);
+                    $orientation = $exif['Orientation'] ?? 1;
+                    if ($orientation === 3) {
+                        $src = imagerotate($src, 180, 0);
+                    } elseif ($orientation === 6) {
+                        $src = imagerotate($src, -90, 0);
+                        [$width, $height] = [$height, $width];
+                    } elseif ($orientation === 8) {
+                        $src = imagerotate($src, 90, 0);
+                        [$width, $height] = [$height, $width];
+                    }
+                }
                 break;
             case IMAGETYPE_PNG:
-                $src = imagecreatefrompng($uploadedFile->getRealPath());
-                imagealphablending($dst, false);
-                imagesavealpha($dst, true);
+                $src = @imagecreatefrompng($realPath);
                 break;
             case IMAGETYPE_WEBP:
-                $src = imagecreatefromwebp($uploadedFile->getRealPath());
+                $src = function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($realPath) : false;
                 break;
             case IMAGETYPE_GIF:
-                $src = imagecreatefromgif($uploadedFile->getRealPath());
+                $src = @imagecreatefromgif($realPath);
                 break;
             default:
                 return false;
         }
+
+        if (!$src) {
+            return false;
+        }
+
+        $ratio = $width / max(1, $height);
+        if ($width > $maxWidth || $height > $maxHeight) {
+            if ($ratio > 1) {
+                $newWidth = (int) $maxWidth;
+                $newHeight = (int) max(1, round($maxWidth / $ratio));
+            } else {
+                $newHeight = (int) $maxHeight;
+                $newWidth = (int) max(1, round($maxHeight * $ratio));
+            }
+        } else {
+            $newWidth = (int) $width;
+            $newHeight = (int) $height;
+        }
+
+        $dst = imagecreatetruecolor($newWidth, $newHeight);
+        imagealphablending($dst, false);
+        imagesavealpha($dst, true);
+        $transparent = imagecolorallocatealpha($dst, 255, 255, 255, 127);
+        imagefilledrectangle($dst, 0, 0, $newWidth, $newHeight, $transparent);
 
         imagecopyresampled($dst, $src, 0, 0, 0, 0, $newWidth, $newHeight, $width, $height);
 
@@ -737,7 +766,12 @@ class AdminController extends Controller
             mkdir($dir, 0755, true);
         }
 
-        $result = imagejpeg($dst, $destinationPath, $quality);
+        $isWebpTarget = str_ends_with(strtolower($destinationPath), '.webp') && function_exists('imagewebp');
+        if ($isWebpTarget) {
+            $result = imagewebp($dst, $destinationPath, $quality);
+        } else {
+            $result = imagejpeg($dst, $destinationPath, $quality);
+        }
 
         imagedestroy($src);
         imagedestroy($dst);
@@ -757,7 +791,7 @@ class AdminController extends Controller
             'title_en' => 'required|string|max:255',
             'description_id' => 'nullable|string',
             'description_en' => 'nullable|string',
-            'image' => 'required|image|max:2048',
+            'image' => 'required|image|max:10240',
         ]);
 
         $data = $request->except('image');
@@ -778,7 +812,7 @@ class AdminController extends Controller
             'title_en' => 'required|string|max:255',
             'description_id' => 'nullable|string',
             'description_en' => 'nullable|string',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $item = \App\Models\GalleryItem::findOrFail($id);
@@ -821,7 +855,7 @@ class AdminController extends Controller
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'phone_number' => 'required|string|max:50',
-            'image' => 'required|image|max:2048',
+            'image' => 'required|image|max:10240',
         ]);
 
         $data = $request->except('image');
@@ -844,7 +878,7 @@ class AdminController extends Controller
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'phone_number' => 'required|string|max:50',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $product = \App\Models\Product::findOrFail($id);
@@ -1029,18 +1063,19 @@ class AdminController extends Controller
     {
         $this->checkAuth();
         $request->validate([
-            'image' => 'required|image|max:5120', // up to 5MB per inline photo
+            'image' => 'required|image|max:10240', // accept up to 10MB raw photo, auto-scaled & compressed to WebP
         ]);
 
         $file = $request->file('image');
-        $filename = 'editor_' . uniqid() . '.jpg';
+        $ext = function_exists('imagewebp') ? 'webp' : 'jpg';
+        $filename = 'editor_' . uniqid() . '.' . $ext;
         $destinationFolder = storage_path('app/public/editor_uploads');
         if (!file_exists($destinationFolder)) {
             mkdir($destinationFolder, 0755, true);
         }
         $destinationPath = $destinationFolder . '/' . $filename;
 
-        $scaled = $this->scaleAndSaveImage($file, $destinationPath, 1400, 1400, 82);
+        $scaled = $this->scaleAndSaveImage($file, $destinationPath, 1280, 1280, 78);
         if (!$scaled) {
             $file->storeAs('public/editor_uploads', $filename);
         }
@@ -1072,7 +1107,7 @@ class AdminController extends Controller
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
             'order_weight' => 'nullable|integer',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $data = $request->except('image');
@@ -1104,7 +1139,7 @@ class AdminController extends Controller
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
             'order_weight' => 'nullable|integer',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $resort = Resort::findOrFail($id);
@@ -1156,7 +1191,7 @@ class AdminController extends Controller
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
             'order_weight' => 'nullable|integer',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $data = $request->except('image');
@@ -1190,7 +1225,7 @@ class AdminController extends Controller
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
             'order_weight' => 'nullable|integer',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $site = DiveSite::findOrFail($id);
@@ -1239,7 +1274,7 @@ class AdminController extends Controller
             'impact_note_id' => 'nullable|string|max:255',
             'impact_note_en' => 'nullable|string|max:255',
             'order_weight' => 'nullable|integer',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $data = $request->except('image');
@@ -1270,7 +1305,7 @@ class AdminController extends Controller
             'impact_note_id' => 'nullable|string|max:255',
             'impact_note_en' => 'nullable|string|max:255',
             'order_weight' => 'nullable|integer',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $act = Activity::findOrFail($id);
