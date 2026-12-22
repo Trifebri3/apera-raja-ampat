@@ -139,39 +139,102 @@
             color: #FFFFFF !important;
         }
 
-        /* Quill.js Crisp Light Mode (Like Google Docs / WordPress) */
+        /* Quill.js Crisp Light Mode (Large, Clear, Beginner-Friendly Toolbar) */
         .ql-toolbar.ql-snow {
-            background-color: #F8FAFC;
+            background-color: #F8FAFC !important;
             border: 1px solid #CBD5E1 !important;
             border-top-left-radius: 0.75rem;
             border-top-right-radius: 0.75rem;
-            padding: 8px 10px !important;
+            padding: 10px 12px !important;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px;
+        }
+        .ql-toolbar.ql-snow .ql-formats {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 2px;
+            margin-right: 10px !important;
+            padding-right: 10px;
+            border-right: 1px solid #E2E8F0;
+        }
+        .ql-toolbar.ql-snow .ql-formats:last-child {
+            border-right: none;
+            margin-right: 0 !important;
+        }
+        .ql-toolbar.ql-snow button {
+            width: 34px !important;
+            height: 32px !important;
+            padding: 6px !important;
+            border-radius: 0.5rem !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: background-color 0.15s ease;
+        }
+        .ql-toolbar.ql-snow button:hover {
+            background-color: #E2E8F0 !important;
+        }
+        .ql-toolbar.ql-snow button.ql-active {
+            background-color: #153D46 !important;
+        }
+        .ql-toolbar.ql-snow button.ql-active .ql-stroke {
+            stroke: #FFFFFF !important;
+        }
+        .ql-toolbar.ql-snow button.ql-active .ql-fill {
+            fill: #FFFFFF !important;
+        }
+        .ql-toolbar.ql-snow button svg {
+            width: 18px !important;
+            height: 18px !important;
+            float: none !important;
+        }
+        .ql-toolbar.ql-snow .ql-picker {
+            height: 32px !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+        }
+        .ql-toolbar.ql-snow .ql-picker-label {
+            display: inline-flex !important;
+            align-items: center !important;
+            padding: 0 8px !important;
+            border-radius: 0.5rem;
+            border: 1px solid #E2E8F0 !important;
+            background: #FFFFFF;
         }
         .ql-container.ql-snow {
-            background-color: #FFFFFF;
+            background-color: #FFFFFF !important;
             border: 1px solid #CBD5E1 !important;
             border-top: none !important;
             border-bottom-left-radius: 0.75rem;
             border-bottom-right-radius: 0.75rem;
-            color: #1E293B;
+            color: #1E293B !important;
             font-family: 'Instrument Sans', sans-serif;
-            font-size: 0.9375rem;
+            font-size: 0.95rem !important;
         }
         .ql-editor {
-            min-height: 220px;
-            max-height: 440px;
+            min-height: 240px;
+            max-height: 460px;
             overflow-y: auto;
-            line-height: 1.7;
+            line-height: 1.75;
+            padding: 16px 18px !important;
         }
         .rich-editor-compact .ql-editor {
-            min-height: 120px;
-            max-height: 260px;
+            min-height: 130px;
+            max-height: 280px;
+        }
+        .ql-editor.ql-blank::before {
+            color: #94A3B8 !important;
+            font-style: normal !important;
+            left: 18px !important;
         }
         .ql-editor img {
             max-width: 100%;
-            border-radius: 0.5rem;
-            margin: 0.75rem 0;
+            border-radius: 0.75rem;
+            margin: 0.85rem 0;
             border: 1px solid #E2E8F0;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
         }
     </style>
 </head>
@@ -345,7 +408,85 @@
             backdrop.classList.toggle('hidden');
         }
 
-        // Universal Quill.js Rich Text Editor Manager with Multi-Photo WebP Upload
+        // Client-Side Auto-Compression Helper (Scales & Compresses to lightweight WebP before upload!)
+        window.compressImageFile = function(file, maxDim = 1400, quality = 0.80) {
+            return new Promise((resolve) => {
+                if (!file || !file.type || !file.type.startsWith('image/') || file.type === 'image/gif') {
+                    return resolve(file);
+                }
+                const img = new Image();
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w >= h) {
+                                h = Math.round(h * (maxDim / w));
+                                w = maxDim;
+                            } else {
+                                w = Math.round(w * (maxDim / h));
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        canvas.toBlob((blob) => {
+                            if (!blob || blob.size >= file.size) {
+                                return resolve(file);
+                            }
+                            const baseName = file.name.replace(/\.[^.]+$/, '');
+                            const compressed = new File([blob], baseName + '.webp', { type: 'image/webp' });
+                            resolve(compressed);
+                        }, 'image/webp', quality);
+                    };
+                    img.onerror = () => resolve(file);
+                    img.src = e.target.result;
+                };
+                reader.onerror = () => resolve(file);
+                reader.readAsDataURL(file);
+            });
+        };
+
+        // Auto-compress every <input type="file" accept="image/*"> across the entire Admin Panel
+        window.initAutoImageCompression = function() {
+            document.querySelectorAll('input[type="file"]').forEach((input) => {
+                if (input.dataset.compressBound === '1') return;
+                input.dataset.compressBound = '1';
+
+                input.addEventListener('change', async function() {
+                    const files = Array.from(input.files || []);
+                    if (!files.length) return;
+                    const first = files[0];
+                    if (!first.type.startsWith('image/')) return;
+
+                    const origKB = (first.size / 1024).toFixed(0);
+                    const dt = new DataTransfer();
+                    let newTotalBytes = 0;
+
+                    for (const f of files) {
+                        const c = await window.compressImageFile(f, 1400, 0.80);
+                        dt.items.add(c);
+                        newTotalBytes += c.size;
+                    }
+                    input.files = dt.files;
+
+                    let badge = input.parentNode.querySelector('.compress-badge');
+                    if (!badge) {
+                        badge = document.createElement('div');
+                        badge.className = 'compress-badge text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 mt-1.5 inline-flex items-center gap-1.5';
+                        input.insertAdjacentElement('afterend', badge);
+                    }
+                    const newKB = (newTotalBytes / 1024).toFixed(0);
+                    badge.innerHTML = `<i class="fa-solid fa-bolt text-emerald-600"></i> Otomatis dikompres WebP: ${origKB} KB &rarr; <strong>${newKB} KB</strong>`;
+                });
+            });
+        };
+
+        // Universal Quill.js Rich Text Editor Manager with Multi-Photo WebP Upload & Friendly Top Action Bar
         window._richEditors = {};
 
         window.initRichEditors = function() {
@@ -358,9 +499,22 @@
 
                 const isCompact = textarea.classList.contains('rich-editor-sm');
                 const wrapper = document.createElement('div');
-                wrapper.className = isCompact ? 'rich-editor-compact mt-1' : 'mt-1';
+                wrapper.className = (isCompact ? 'rich-editor-compact ' : '') + 'mt-1.5 rounded-xl shadow-xs';
+
+                // Friendly top helper bar with prominent "+ Sisipkan Foto" button
+                const actionBar = document.createElement('div');
+                actionBar.className = 'flex flex-wrap items-center justify-between gap-2 mb-1.5';
+                actionBar.innerHTML = `
+                    <span class="text-[11px] text-slate-500">
+                        <i class="fa-solid fa-wand-magic-sparkles text-[#153D46] mr-1"></i> Editor Teks Kaya &bull; Foto otomatis dikompres ringan
+                    </span>
+                    <button type="button" class="btn-insert-photos inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-colors cursor-pointer">
+                        <i class="fa-solid fa-images"></i> + Sisipkan Foto (Bisa Banyak)
+                    </button>
+                `;
 
                 const editorDiv = document.createElement('div');
+                wrapper.appendChild(actionBar);
                 wrapper.appendChild(editorDiv);
 
                 textarea.parentNode.insertBefore(wrapper, textarea);
@@ -383,51 +537,68 @@
                         ['clean']
                     ];
 
+                const triggerMultiPhotoUpload = (quillInstance) => {
+                    const input = document.createElement('input');
+                    input.setAttribute('type', 'file');
+                    input.setAttribute('accept', 'image/*');
+                    input.setAttribute('multiple', 'multiple');
+                    input.click();
+
+                    input.onchange = async () => {
+                        const files = Array.from(input.files || []);
+                        if (!files.length) return;
+
+                        const photoBtn = actionBar.querySelector('.btn-insert-photos');
+                        const origLabel = photoBtn.innerHTML;
+                        photoBtn.disabled = true;
+                        photoBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengompres &amp; mengunggah ${files.length} foto...`;
+
+                        for (const rawFile of files) {
+                            const compressedFile = await window.compressImageFile(rawFile, 1280, 0.80);
+                            const formData = new FormData();
+                            formData.append('image', compressedFile);
+                            try {
+                                const res = await fetch("{{ route('admin.editor.upload') }}", {
+                                    method: 'POST',
+                                    headers: { 'X-CSRF-TOKEN': csrfToken },
+                                    body: formData
+                                });
+                                const data = await res.json();
+                                if (data.url) {
+                                    const range = quillInstance.getSelection(true) || { index: quillInstance.getLength() };
+                                    quillInstance.insertEmbed(range.index, 'image', data.url);
+                                    quillInstance.setSelection(range.index + 1);
+                                } else {
+                                    alert('Gagal mengunggah gambar: ' + (data.message || 'Unknown error'));
+                                }
+                            } catch (err) {
+                                console.error('Upload error:', err);
+                                alert('Terjadi kesalahan saat mengunggah foto.');
+                            }
+                        }
+
+                        photoBtn.disabled = false;
+                        photoBtn.innerHTML = origLabel;
+                    };
+                };
+
                 const quill = new Quill(editorDiv, {
                     theme: 'snow',
-                    placeholder: textarea.getAttribute('placeholder') || 'Tulis konten lengkap, sisipkan banyak foto, heading, list...',
+                    placeholder: textarea.getAttribute('placeholder') || 'Tulis isi artikel lengkap di sini, tambahkan judul, daftar, kutipan, dan banyak foto...',
                     modules: {
                         toolbar: {
                             container: toolbarOptions,
                             handlers: {
                                 image: function() {
-                                    const input = document.createElement('input');
-                                    input.setAttribute('type', 'file');
-                                    input.setAttribute('accept', 'image/*');
-                                    input.setAttribute('multiple', 'multiple');
-                                    input.click();
-
-                                    input.onchange = async () => {
-                                        const files = Array.from(input.files || []);
-                                        if (!files.length) return;
-
-                                        for (const file of files) {
-                                            const formData = new FormData();
-                                            formData.append('image', file);
-                                            try {
-                                                const res = await fetch("{{ route('admin.editor.upload') }}", {
-                                                    method: 'POST',
-                                                    headers: { 'X-CSRF-TOKEN': csrfToken },
-                                                    body: formData
-                                                });
-                                                const data = await res.json();
-                                                if (data.url) {
-                                                    const range = quill.getSelection(true) || { index: quill.getLength() };
-                                                    quill.insertEmbed(range.index, 'image', data.url);
-                                                    quill.setSelection(range.index + 1);
-                                                } else {
-                                                    alert('Gagal mengunggah gambar: ' + (data.message || 'Unknown error'));
-                                                }
-                                            } catch (err) {
-                                                console.error('Upload error:', err);
-                                                alert('Terjadi kesalahan saat mengunggah foto.');
-                                            }
-                                        }
-                                    };
+                                    triggerMultiPhotoUpload(quill);
                                 }
                             }
                         }
                     }
+                });
+
+                actionBar.querySelector('.btn-insert-photos').addEventListener('click', () => {
+                    triggerMultiPhotoUpload(quill);
                 });
 
                 if (textarea.value && textarea.value.trim() !== '') {
@@ -463,6 +634,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             window.initRichEditors();
+            window.initAutoImageCompression();
         });
     </script>
 
