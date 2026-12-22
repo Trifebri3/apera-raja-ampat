@@ -158,6 +158,81 @@
             color: #FFFFFF !important;
         }
 
+        /* Clear, Clickable Action Buttons in Tables & Modal Headers */
+        .admin-light-workspace table td:last-child button,
+        .admin-light-workspace table td:last-child a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 8px !important;
+            border-radius: 0.6rem !important;
+            border: 1px solid #E2E8F0;
+            background-color: #F8FAFC;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+        .admin-light-workspace table td:last-child button:hover,
+        .admin-light-workspace table td:last-child a:hover {
+            background-color: #E2E8F0;
+            transform: translateY(-1px);
+        }
+        .admin-light-workspace .fixed.inset-0.z-50 > div > button.absolute {
+            width: 34px !important;
+            height: 34px !important;
+            border-radius: 9999px !important;
+            background-color: #F1F5F9 !important;
+            color: #475569 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer;
+        }
+        .admin-light-workspace .fixed.inset-0.z-50 > div > button.absolute:hover {
+            background-color: #FFE4E6 !important;
+            color: #E11D48 !important;
+        }
+
+        /* Pretty Visual File Upload Dropzone */
+        .upload-dropzone {
+            border: 2px dashed #CBD5E1;
+            background-color: #F8FAFC;
+            border-radius: 0.9rem;
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 0.35rem;
+        }
+        .upload-dropzone:hover,
+        .upload-dropzone.drag-over {
+            border-color: #153D46;
+            background-color: #F0F9FF;
+        }
+        .upload-dropzone-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 0.75rem;
+            background-color: #153D46;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+        .upload-dropzone-preview {
+            width: 56px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            border: 1px solid #CBD5E1;
+            flex-shrink: 0;
+        }
+
         /* Quill.js Crisp Light Mode (Large, Clear, Beginner-Friendly Toolbar) */
         .ql-toolbar.ql-snow {
             background-color: #F8FAFC !important;
@@ -470,17 +545,61 @@
             });
         };
 
-        // Auto-compress every <input type="file" accept="image/*"> across the entire Admin Panel
+        // Auto-upgrade & auto-compress EVERY <input type="file"> into a clear Visual Upload Dropzone with Icon + Preview!
         window.initAutoImageCompression = function() {
-            document.querySelectorAll('input[type="file"]').forEach((input) => {
+            document.querySelectorAll('.admin-light-workspace input[type="file"]').forEach((input) => {
                 if (input.dataset.compressBound === '1') return;
                 input.dataset.compressBound = '1';
+
+                // Create clear clickable visual upload card
+                const dropzone = document.createElement('div');
+                dropzone.className = 'upload-dropzone';
+                dropzone.innerHTML = `
+                    <div class="upload-dropzone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <img class="upload-dropzone-preview hidden" alt="Preview" />
+                    <div class="min-w-0 flex-1">
+                        <div class="upload-dropzone-title text-xs font-extrabold text-[#153D46] truncate">
+                            Klik di sini untuk Pilih Foto (atau Seret &amp; Lepas)
+                        </div>
+                        <div class="upload-dropzone-sub text-[11px] text-slate-500 mt-0.5">
+                            Format JPG, PNG, WEBP &bull; Otomatis dikompres ringan (WebP)
+                        </div>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] font-bold text-[#153D46] shrink-0 shadow-2xs">
+                        <i class="fa-solid fa-folder-open mr-1"></i> Pilih File
+                    </span>
+                `;
+
+                input.classList.add('hidden');
+                input.parentNode.insertBefore(dropzone, input);
+
+                dropzone.addEventListener('click', () => input.click());
+                dropzone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    dropzone.classList.add('drag-over');
+                });
+                dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+                dropzone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    dropzone.classList.remove('drag-over');
+                    if (e.dataTransfer.files && e.dataTransfer.files.length) {
+                        input.files = e.dataTransfer.files;
+                        input.dispatchEvent(new Event('change'));
+                    }
+                });
 
                 input.addEventListener('change', async function() {
                     const files = Array.from(input.files || []);
                     if (!files.length) return;
                     const first = files[0];
                     if (!first.type.startsWith('image/')) return;
+
+                    const titleEl = dropzone.querySelector('.upload-dropzone-title');
+                    const subEl = dropzone.querySelector('.upload-dropzone-sub');
+                    const previewEl = dropzone.querySelector('.upload-dropzone-preview');
+                    const iconEl = dropzone.querySelector('.upload-dropzone-icon');
+
+                    titleEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Mengompres ${first.name}...`;
 
                     const origKB = (first.size / 1024).toFixed(0);
                     const dt = new DataTransfer();
@@ -493,14 +612,18 @@
                     }
                     input.files = dt.files;
 
-                    let badge = input.parentNode.querySelector('.compress-badge');
-                    if (!badge) {
-                        badge = document.createElement('div');
-                        badge.className = 'compress-badge text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 mt-1.5 inline-flex items-center gap-1.5';
-                        input.insertAdjacentElement('afterend', badge);
-                    }
+                    const finalFile = dt.files[0];
                     const newKB = (newTotalBytes / 1024).toFixed(0);
-                    badge.innerHTML = `<i class="fa-solid fa-bolt text-emerald-600"></i> Otomatis dikompres WebP: ${origKB} KB &rarr; <strong>${newKB} KB</strong>`;
+                    titleEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> ${finalFile.name}`;
+                    subEl.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fa-solid fa-bolt mr-0.5"></i> Otomatis dikompres WebP: ${origKB} KB &rarr; ${newKB} KB</span>`;
+
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        previewEl.src = ev.target.result;
+                        previewEl.classList.remove('hidden');
+                        iconEl.classList.add('hidden');
+                    };
+                    reader.readAsDataURL(finalFile);
                 });
             });
         };
